@@ -20,6 +20,21 @@ if(keep.credit-late.credit!==15 || resumeF.credit!==keep.credit-1 || resumeG.cre
    resumeI.credit!==keep.credit+1 || resumeF.load[5][0]!==21 || resumeG.load[6][0]!==21 ||
    resumeI.load[8].length || 2+late.autonomy[8]!==4)
   throw Error('Check the period 21 return comparison');
+// Keep the same waiting policy after period 21 in all four branches.
+const returns=['-','+F','+G','+I'].map(order=>{
+  let state=act(late,order,21);
+  const today=state.credit-late.credit;
+  const cost=order==='-'?0:2+late.autonomy[ids.indexOf(order[1])];
+  for(let t=22;t<=27;t++)state=act(state,'-',t);
+  if(state.lost)throw Error('Return line ended before the third review');
+  return {name:order==='-'?'Wait':'Resume '+order[1],cost,today,
+    credit:state.credit-late.credit,funds:state.funds};
+});
+const prompts=[22,23].map(reserve=>{
+  const eligible=returns.filter(r=>r.funds>=reserve).sort((a,b)=>b.credit-a.credit);
+  if(!eligible.length||eligible[0].credit===eligible[1]?.credit)throw Error('No unique best return');
+  return {question:'Finish with at least '+reserve+' funds',key:returns.indexOf(eligible[0])};
+});
 const cases=[
   {id:'older',title:'A hearing slips',tag:'Period 3 · Two draws',
    roll:roll(early),draws:2,facts:'Bell Quay (B) has a toll case from period 2. Cairn (C) has a new water case. These are the only open cases. Pressure puts the older case first on equal backlogs.',
@@ -42,9 +57,12 @@ const cases=[
    answers:['E hears the case','It misses review','W1 hears the case'],key:1,
    why:'H would have heard Cairn. W1 takes an older case. E cannot hear water disputes. Total review credit falls from 15 to 12.',
    followUp:{
-     facts:'Suppose H stays. F and G each have a case they can hear locally today. City I has a clear docket. A clear city earns one credit locally or two on the common bench. A returning judge joins the end of the roll.',
-     question:'Which return raises today’s credit?',
-     answer:'Bring city I back for 4 funds. Its extra credit raises the review from 15 to 16. Bringing back F or G leaves its case unheard and drops the review to 14.'
+     facts:'Keep H on the bench. F and G can clear a case locally today. I has no case. A returning judge goes to the back of the roll. A clear city earns one credit locally or two on the bench. Central clearances also earn one fund.',
+     question:'Which order earns the most credit through period 27?',
+     instructions:'Spend from five funds now, then wait through reviews 21, 24 and 27. Compare both treasury requirements. The reserve applies only at the end.',
+     options:returns.map(row=>({...row,summary:['Today · '+row.today+' credit',
+       'Through 27 · '+row.credit+' credit','Left · '+row.funds+' funds']})), prompts,
+     answer:'I is clear, so returning it raises today’s credit from 15 to 16. F or G loses its local hearing and earns 14 in total today. Over three reviews I gains three credit over waiting but leaves one fewer fund. Only waiting preserves 23.'
    }}
 ];
 publish({game:g.game,title:'The Common Bench',cases,
