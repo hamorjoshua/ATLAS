@@ -3,25 +3,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Common Bench · First sitting</title>
 <style>
-*{box-sizing:border-box}body{--ink:#30261f;--dim:#665748;--accent:#872843;--tint:#f6d8d4;--paper:#f5e9ce;--edge:#aa9271;margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box}body{--ink:#301b17;--dim:#66513f;--accent:#8f2341;--tint:#ffede4;--paper:#f6ebd6;--edge:#bda381;margin:0;background:#34151a;color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{
+  max-width:560px;min-height:100svh;margin:auto;
+  padding:0 max(12px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:repeating-linear-gradient(0deg,#82511909 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#64321a09 0 1px,transparent 1px 29px),var(--paper);
+  box-shadow:0 10px 60px #17080b;
+}
 header,.spread,.stars{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{border-bottom:1px solid var(--accent);min-height:48px}
+header{
+  margin-inline:-12px;padding:calc(15px + env(safe-area-inset-top)) 12px 14px;
+  background:linear-gradient(120deg,#471529,#80223a);border-bottom:3px double #f6ca89;
+}
+header h1{color:#fff6df}
+header h1:before{content:"ATLAS · Blind forecast";display:block;color:#f6ca89;font:700 11px/1.6 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+#counter{color:#ffdfa5;border:1px solid #ddae78;padding:4px 8px}
 small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;color:var(--accent);font-weight:500;line-height:1.12}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;color:var(--accent);font-weight:700;line-height:1.12}
 h1{font-size:clamp(26px,7vw,36px);letter-spacing:-.04em}h2{font-size:27px;margin:3px 0 12px;letter-spacing:-.025em}h3{font-size:22px}
 p{margin:9px 0}.muted{font-size:14px;color:var(--dim)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--accent)}
 summary:before{content:'＋';margin-right:6px}details[open] summary:before{content:'−'}
 details{margin-bottom:14px;border-bottom:1px solid var(--edge)}
 details p{margin:0 0 12px;font-size:15px}
-button{cursor:pointer;min-height:44px;padding:9px 10px;background:#fffef8;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:2px;touch-action:manipulation}
+button{cursor:pointer;min-height:44px;min-width:44px;padding:9px 10px;background:linear-gradient(#fffaf1,#f8ecd9);box-shadow:0 2px #b79676;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:2px;touch-action:manipulation}
 button[aria-pressed=true]{background:var(--tint);outline:2px solid var(--accent);outline-offset:-2px}
 button:focus-visible,summary:focus-visible{outline:3px solid #1266b2;outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px)}
-.mainAction{width:100%;color:white;background:var(--accent);border:1px solid var(--accent);font-weight:650;margin:12px 0 5px}
+.mainAction{width:100%;color:white;background:linear-gradient(#a62c4e,#7c1d36);border:1px solid #501328;box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px #ffebaf77,0 2px #501328;font-weight:650;margin:12px 0 5px}
 .choices,.review{display:grid;gap:7px}.choices button{display:flex;align-items:center;text-align:left;gap:12px;min-height:48px}
-.choices b{color:var(--accent);font:600 16px Georgia,serif}
+.choices b{color:var(--accent);font:700 16px Georgia,serif;padding-right:10px;border-right:1px solid var(--edge)}
+.choices [aria-pressed=true]{box-shadow:inset 6px 0 var(--accent),0 2px #b79676}
+.stars [aria-pressed=true]{background:var(--accent);color:white}
 .choices{margin:10px 0 12px}.stars{width:100%;margin:6px 0;gap:8px}.stars button{flex:1;padding:7px}
 .ATLAS{font-size:1rem;overflow-wrap:anywhere}
 .ATLAS header,.ATLAS .spread,.ATLAS .stars{flex-wrap:wrap}
@@ -34,7 +47,7 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .ATLAS .choices b{font-size:1rem}
 .ATLAS summary,.ATLAS details p,.ATLAS .review p{font-size:.9375rem}
 .roll-title{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap;color:var(--accent);font-size:.875rem}
-.roll{display:flex;overflow-x:auto;gap:6px;margin-top:6px;padding:6px 14px 8px 6px;background:repeating-linear-gradient(5deg,#61381f,#744128 5px,#66391e 7px);mask-image:linear-gradient(to right,black 96%,transparent)}
+.roll{display:flex;overflow-x:auto;gap:6px;margin-top:6px;padding:6px 14px 8px 6px;background:repeating-linear-gradient(3deg,#2a0e091f 0 1px,transparent 1px 4px),linear-gradient(110deg,#51271b,#85482c,#3f1e16);box-shadow:inset 0 2px 4px #160608;border-radius:4px;mask-image:linear-gradient(to right,black 96%,transparent)}
 .roll button{flex:0 0 max(50px,3.25rem);background:#fff0d2;box-shadow:0 3px #a07c53;padding:4px 0;min-height:68px;display:grid;place-content:center;gap:2px}
 .roll .senior{background:#1b1817;color:#fff2dc;box-shadow:0 3px #100f0e}
 .roll strong{font:700 1.125rem Georgia,serif}

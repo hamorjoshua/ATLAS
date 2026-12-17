@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="assize.svg" type="image/svg+xml">
   <title>The Common Bench · ATLAS</title>
   <link rel="stylesheet" href="board.css">
   <script type="module" src="bench.mjs"></script>
@@ -10,37 +11,46 @@
 <body>
 <main>
   <header>
-    <div><small>Atlas · Court of Assize</small><h1>The Common Bench</h1></div>
-    <button id="settings" aria-haspopup="dialog">Lesson ▾</button>
+    <div class="edition">
+      <span>ATLAS</span>
+      <button id="settings" aria-haspopup="dialog">Lesson</button>
+    </div>
+    <h1>The Common<br>Bench</h1>
   </header>
-  <div class="line" id="stakes" tabindex="-1"></div>
-  <div class="stats" id="score"></div>
-  <section class="roll-paper" aria-label="Circuit docket">
-    <div class="line caption"><span id="title"></span><span>→ heard by</span></div>
-    <div id="cities"></div>
-    <div id="offices"></div>
-  </section>
-  <section id="bench">
-    <div class="line"><h2>The roll</h2><span id="draws"></span></div>
-    <div id="rail" role="group" aria-label="Judges in draw order"></div>
-  </section>
-  <p class="counter" id="wait"></p>
-  <section id="folio">
-    <div class="line"><h2 id="site"></h2><span id="status"></span></div>
-    <div id="options"></div>
-    <label>Free priority <select id="priority"></select></label>
-    <div id="forecast" class="stats" aria-live="polite"></div>
-    <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
-  </section>
-  <section id="finish" hidden><h2 id="verdict"></h2><p id="result"></p><button id="reopen">Undo last sitting</button></section>
-  <details><summary>How the circuit works</summary>
-    <p>Reach 132 credit with eight cities, five under direct rule, and trust above zero by period 36. Each review pays two credit and one fund per clear direct city, or one credit per clear local city.</p>
-    <p>Tap a district or office to draft an order. An adjacent city costs three funds to join. Each office costs five and adds a draw. Delegation costs one, sends the judge home and locks recall for three periods. Recall costs two plus autonomy, which grows by one per local hearing up to three.</p>
-    <p>Tap a waiting judge to bring them to the front for one fund. The ribbon marks today’s draw. Judges hear one matching case and move to the back. Senior justices hear any case.</p>
-    <p>Pressure serves the largest backlog first. Age chooses the oldest case. Protect a site to serve it first whenever possible. Each site with two or more cases left costs one trust. Losing all trust ends the campaign.</p>
-    <p>Draft figures assume you wait with Pressure after today until the next review.</p>
-  </details>
-  <a href="playtest.html">Open the separate blind forecast trial</a>
+  <div class="play">
+    <div class="board">
+      <div class="line" id="stakes" tabindex="-1"></div>
+      <div class="stats" id="score"></div>
+      <section class="roll-paper" aria-label="Circuit docket">
+        <div class="line caption"><span id="title"></span><span>File → Judge</span></div>
+        <div id="cities"></div>
+        <div id="offices"></div>
+      </section>
+      <section id="bench">
+        <div class="line"><h2>The roll</h2><span id="draws"></span></div>
+        <div id="rail" role="group" aria-label="Judges in draw order"></div>
+      </section>
+    </div>
+    <div class="desk">
+      <p class="counter" id="wait"></p>
+      <section id="folio">
+        <div class="line"><h2 id="site"></h2><span id="status"></span></div>
+        <div id="options"></div>
+        <label>Free priority <select id="priority"></select></label>
+        <div id="forecast" class="stats" aria-live="polite"></div>
+        <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
+      </section>
+      <section id="finish" hidden><h2 id="verdict"></h2><p id="result"></p><button id="reopen">Undo last sitting</button></section>
+      <details><summary>How the circuit works</summary>
+        <p>Reach 132 credit with eight cities, five under direct rule, and trust above zero by period 36. Each review pays two credit and one fund per clear direct city, or one credit per clear local city.</p>
+        <p>Tap a district or office to draft an order. An adjacent city costs three funds to join. Each office costs five and adds a draw. Delegation costs one, sends the judge home and locks recall for three periods. Recall costs two plus autonomy, which grows by one per local hearing up to three.</p>
+        <p>Tap a waiting judge to bring them to the front for one fund. The ribbon marks today’s draw. Judges hear one matching case and move to the back. Senior justices hear any case.</p>
+        <p>Pressure serves the largest backlog first. Age chooses the oldest case. Protect a site to serve it first whenever possible. Each site with two or more cases left costs one trust. Losing all trust ends the campaign.</p>
+        <p>Draft figures assume you wait with Pressure after today until the next review.</p>
+      </details>
+      <a href="playtest.html">Blind forecast trial →</a>
+    </div>
+  </div>
   <dialog id="setup" aria-label="Lesson positions">
     <div class="line"><h2>Seed zero · Lesson</h2><button id="close">Close</button></div>
     <p>Starting a sitting replaces the current game in this tab.</p>

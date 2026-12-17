@@ -6,7 +6,7 @@ Open [the offline trial](playtest.html) directly. Answer four blind forecasts, t
 
 **Save responses** downloads a local JSON file. Run `npm run results -- path/to/file.json` to score it. Run `npm run cards` to rebuild the trial and paper materials.
 
-[View the portrait board](docs/portrait-board.png) · Period 16 with Ivel joining the bench
+[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Period 16 with Ivel joining the bench
 
 ## Rules and checks
 

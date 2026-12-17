@@ -31,15 +31,15 @@ function tile(i,s,preview,legal){
   const heard=preview?.hearings.find(h=>h.site===i), cases=next.load[i];
   const status=!mode?(legal.includes(id)?'May join':'Closed'):
     cases.length?cases.length+' open · '+cases[0]:heard?'File '+heard.filed+' → '+(heard.local?'home':ids[heard.judge]):'Clear';
-  return `<button data-site="${i}" ${preview?'':'disabled'} class="${mode?'held':''} ${cases.length>1?'risk':''}" aria-pressed="${i===site}">
-    <strong>${i<9?id+' · ':''}${names[i]}</strong>
+  return `<button data-site="${i}" ${preview?'':'disabled'} class="${mode?'held':legal.includes(id)?'available':'closed'} ${cases.length>1?'risk':''}" aria-pressed="${i===site}">
+    <strong>${i<9?`<i>${id}</i> `:''}${names[i]}</strong>
     <span class="skill ${skill(i)}">${skill(i)}${mode===2?' · local':''}</span><small>${status}</small>
   </button>`;
 }
 
 function rail(preview){
   const {roll,draws,hearings}=preview;
-  el('draws').textContent='First '+draws+' sit today · then →';
+  el('draws').textContent='First '+draws+' sit today →';
   const left=el('rail').scrollLeft;
   el('rail').innerHTML=roll.map((i,n)=>{
     const heard=hearings.find(h=>!h.local&&h.judge===i);
@@ -74,8 +74,8 @@ function folio(s,preview,wait,legal){
   el('wait').innerHTML=`<b>If you wait</b> · ${wait.lost?'Trust runs out in period '+wait.period:
     '+'+(wait.credit-s.credit)+' credit, '+wait.funds+' funds, '+wait.trust+' trust at review '+wait.period}.`;
   const metrics=x=>['+'+(x.credit-s.credit),x.funds,x.trust];
-  el('forecast').innerHTML=metrics(r).map((n,i)=>`<div>${['Credit','Funds','Trust'][i]} at ${r.period}
-    <b>${n}</b>Wait · ${metrics(wait)[i]}</div>`).join('');
+  el('forecast').innerHTML=metrics(r).map((n,i)=>`<div>${['Credit','Funds','Trust'][i]} · ${r.period}
+    <b>${n}</b>${command==='-'&&!priority?'':'Wait · '+metrics(wait)[i]}</div>`).join('');
   el('sign').textContent=preview.next.lost?'Sign · lose trust':'Sign order · '+(s.period+1);
 }
 
@@ -90,7 +90,7 @@ function render(){
   for(const id of ['bench','wait','folio'])el(id).hidden=done;
   el('undo').disabled=history.length===1;
   const preview=done?null:sitting(s,order(),board);
-  el('title').textContent=done?'Closed docket':'Docket after draft';
+  el('title').textContent=done?'Closed docket':'Draft docket';
   const tiles=names.map((_,i)=>tile(i,s,preview,legal));
   el('cities').innerHTML=tiles.slice(0,9).join('');
   el('offices').innerHTML=tiles.slice(9).join('');
