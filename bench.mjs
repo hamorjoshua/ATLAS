@@ -1,7 +1,10 @@
 import {drag,play} from './interaction.mjs';
 import {scenario,initial,lesson,step,orders,verdict,horizon,targets} from './tools/balance/game.mjs';
 import {sitting} from './tools/balance/roll.mjs';
+import {createTips} from './tips.mjs';
+import {hints,lessonOrder} from './hints.mjs';
 
+const guide=createTips('ATLAS',hints);
 const el=id=>document.getElementById(id);
 const board=scenario(0);
 const ids=[...'ABCDEFGHIJK','W1','W2'];
@@ -10,7 +13,10 @@ const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
 let history,site,command,priority,picking;
 const order=()=>command+(priority?':'+priority:'');
 
+let unlocked=false;
 function start(count){
+  guide.restart();
+  unlocked=false;
   history=[initial(board)];
   for(let t=1;t<=count;t++)history.push(step(history.at(-1),lesson[t-1],t,board));
   reset();
@@ -152,7 +158,9 @@ function folio(s,preview,wait,legal){
 }
 function render(){
   const s=history.at(-1), t=s.period+1, done=s.lost||t>horizon;
-  const legal=orders(s), result=verdict(s,'lesson');
+  unlocked ||= t>=4;
+  el('outposts').hidden=!unlocked;
+  const legal=orders(s).filter(m=>unlocked || lessonOrder(m,t)), result=verdict(s,'lesson');
   const remaining=3-s.period%3;
   el('stakes').innerHTML=done?'<b>Last sitting · '+s.period+'</b>':
     `<b>Period ${t} / ${horizon}</b><span>${remaining===1?'Review today':remaining+' sittings until review'}</span>`;
@@ -167,6 +175,7 @@ function render(){
   const tiles=names.map((_,i)=>tile(i,s,preview,legal,wait));
   el('cities').innerHTML=tiles.slice(0,9).join('');
   el('offices').innerHTML=tiles.slice(9).join('');
+  guide.update({turn:t,done,preview,legal,types:board.types,funds:s.funds,held:result.held});
   if(done){
     sittings=[];el('paths').replaceChildren();
     el('verdict').textContent=s.lost?'Trust exhausted':result.win?'Lesson won':'Lesson missed';
