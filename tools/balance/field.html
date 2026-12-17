@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%%TITLE%% · First sitting</title>
 <style>
-*{box-sizing:border-box}body{--ink:#263938;--dim:#54615b;--accent:#1d5b4d;--tint:#dfece2;--paper:#f8f5ec;--edge:#c8c8b8;margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:10px 10px 40px}
+*{box-sizing:border-box}body{--ink:#30261f;--dim:#665748;--accent:#872843;--tint:#f6d8d4;--paper:#f5e9ce;--edge:#aa9271;margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom))}
 header,.spread,.stars{display:flex;align-items:center;justify-content:space-between;gap:6px}
 header{border-bottom:1px solid var(--accent);min-height:48px}
 small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -15,7 +15,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size
 summary:before{content:'＋';margin-right:6px}details[open] summary:before{content:'−'}
 details{margin-bottom:14px;border-bottom:1px solid var(--edge)}
 details p{margin:0 0 12px;font-size:15px}
-button{cursor:pointer;min-height:44px;padding:9px 10px;background:#fffef8;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:6px;touch-action:manipulation}
+button{cursor:pointer;min-height:44px;padding:9px 10px;background:#fffef8;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:2px;touch-action:manipulation}
 button[aria-pressed=true]{background:var(--tint);outline:2px solid var(--accent);outline-offset:-2px}
 button:focus-visible,summary:focus-visible{outline:3px solid #1266b2;outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px)}
@@ -34,14 +34,14 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .ATLAS .choices b{font-size:1rem}
 .ATLAS summary,.ATLAS details p,.ATLAS .review p{font-size:.9375rem}
 .roll-title{display:flex;justify-content:space-between;align-items:baseline;gap:0 8px;flex-wrap:wrap;color:var(--accent);font-size:.875rem}
-/* Seven across, or five on narrow phones. Larger type needs wider cards. */
-.roll{--column:13%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(44px,2.75rem,var(--column))),1fr));gap:4px;margin-top:6px}
-.roll button{padding:5px 0;min-height:68px;display:grid;place-content:center;gap:2px}
+.roll{display:flex;overflow-x:auto;gap:6px;margin-top:6px;padding:6px 14px 8px 6px;background:repeating-linear-gradient(5deg,#61381f,#744128 5px,#66391e 7px);mask-image:linear-gradient(to right,black 96%,transparent)}
+.roll button{flex:0 0 max(50px,3.25rem);background:#fff0d2;box-shadow:0 3px #a07c53;padding:4px 0;min-height:68px;display:grid;place-content:center;gap:2px}
+.roll .senior{background:#1b1817;color:#fff2dc;box-shadow:0 3px #100f0e}
 .roll strong{font:700 1.125rem Georgia,serif}
 .roll i{font:600 .8125rem ui-monospace,monospace}
 .roll span{font-size:.75rem;line-height:1.25}
-.roll .today{background:var(--accent);color:white;border-color:var(--accent)}
-.roll [aria-pressed=true]{box-shadow:0 0 0 3px #da903f inset}
+.roll .today{border-bottom:5px solid #cd536c}
+.roll [aria-pressed=true]{box-shadow:0 0 0 3px #df8d42 inset}
 .readout{min-height:44px;display:flex;align-items:center;font-size:.9375rem;color:var(--accent)}
 .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .comparison div{background:var(--tint);padding:8px;border-radius:4px;font-size:.94rem}
@@ -51,10 +51,9 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 .review aside{border-top:1px solid var(--edge);padding-top:10px}
 .comparison [aria-pressed=true]:disabled{opacity:1}
 .review details{border-bottom:0;margin:0}
-.review article{padding:13px 12px 8px;background:#fffef9;border:1px solid var(--edge);border-radius:6px}
+.review article{padding:13px 12px 8px;background:#fffef9;border:1px solid var(--edge);border-radius:2px}
 .review p{font-size:15px}.review h3{font-size:20px}
 #read:focus{outline:0}#last{margin-top:12px;font-size:13px;color:var(--dim)}
-@media(max-width:351px){.roll{--column:18%}}
 @media(max-width:348px){.spread{flex-wrap:wrap}}
 </style>
 </head>
@@ -76,10 +75,10 @@ function draw(c){
  const cards=c.roll.map(([id,type],i)=>{
   const today=i<c.draws;
   const label='Slot '+(i+1)+', '+id+', '+type+', '+(today?'sits today':'waits');
-  return '<button class="'+(today?'today':'')+'" data-slot="'+i+'" aria-label="'+label+'" aria-pressed="false">'+
+  return '<button class="'+(today?'today ':'')+(type==='Any'?'senior':'')+'" data-slot="'+i+'" aria-label="'+label+'" aria-pressed="false">'+
    '<i>'+(i+1)+'</i><strong>'+id+'</strong><span>'+type+'</span></button>';
  });
- return '<div class="roll-title"><strong>Today’s draw · 1–'+c.draws+'</strong><span>Read across</span></div>'+
+ return '<div class="roll-title"><strong>Today’s draw · 1–'+c.draws+'</strong><span>Scroll across →</span></div>'+
   '<div class="roll" role="group" aria-label="Judge roll">'+cards.join('')+'</div>'+
   '<div id="info" class="readout" aria-live="polite">Tap a card for position and specialty.</div>';
 }

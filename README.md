@@ -1,8 +1,12 @@
 # ATLAS · The Common Bench
 
-Open [the offline trial](playtest.html) directly. Answer four blind forecasts, then compare the return decisions under two treasury requirements. This is a short study of the roll. The complete 36-period campaign runs in the rules harness.
+Serve the checkout with `python3 -m http.server 3000` and open [the portrait campaign](http://localhost:3000/). Play the 36-period seed-zero Lesson or use the Lesson menu to start at period 16 or 21. A draft changes only the preview until you sign. Undo revisits the previous sitting. Reloading starts a new game.
+
+Open [the offline trial](playtest.html) directly. Answer four blind forecasts, then compare the return decisions under two treasury requirements. This is a short study of the roll.
 
 **Save responses** downloads a local JSON file. Run `npm run results -- path/to/file.json` to score it. Run `npm run cards` to rebuild the trial and paper materials.
+
+[View the portrait board](docs/portrait-board.png) · Period 16 with Ivel joining the bench
 
 ## Rules and checks
 
