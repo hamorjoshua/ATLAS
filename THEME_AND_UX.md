@@ -84,9 +84,11 @@ In the final account, let the player open the record of the judge who acted most
 
 ### Thirteen judges at phone width
 
-Open [the four bench decisions](playtest.html). At 360 CSS pixels the full roll uses seven numbered cards above six, with a second line for specialty. Highlight today’s draw and give each card an inspection target at least 44 pixels wide. Reading order runs left to right across the first row, then the second. Ask who sits fifth and thirteenth, and whether either sits today. Record missed taps, time, zoom and any mistaken row break. Check with enlarged text and a screen reader on a real phone.
+Open [the four bench decisions](playtest.html). On the third prediction, read left to right across each row. At 360 CSS pixels with default text the full roll shows seven cards above six. At 320 pixels it shows five, five and three. Larger text gives each card more room and can add rows. The draw still ends at slot four.
 
-On a 360 px screen, show seven cards in the first row and six in the second for a full roll. Keep reading order left to right and number each slot. A tap opens the judge’s next case. The offline trial records minimum button dimensions and overflow alongside the prediction. Check taps on W1 and W2 at larger text sizes on a physical phone.
+Ask who sits fifth and thirteenth and whether either sits today. Tap or focus each card and check the slot, judge, specialty and draw status. Each target should measure at least 44 × 44 CSS pixels. The offline trial exports the smallest target dimensions, overflow and inspected slots. Record missed taps and mistaken row breaks separately. Repeat with enlarged text and a screen reader on a real phone.
+
+After all four predictions, open the review for Hale. Ask the player which city to bring back before expanding the explanation. Listen for how they connect the returning judge’s position to the cases due today.
 
 Keep Pressure as the starting policy. Tap a city to preview Protect and the displaced hearing at the next assize. Keep Age in replay details. Every generated board has a verified win without it. A free policy change deserves the player’s attention when the review actually changes. The inspection line should name the judge, the case it takes and the case it leaves.
 

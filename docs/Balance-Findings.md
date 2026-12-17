@@ -8,6 +8,8 @@ The strict script selected by the search became illegal on every evaluation boar
 
 On seed zero the 142-credit lesson delegates once expansion is complete. A 191-credit route first delegates B in period 5, brings H back in period 9 and ends with seven direct cities. Ask a player to name the case that makes an early withdrawal worth reversing. A calendar date alone is weak evidence of that judgement.
 
+The [trial](../playtest.html) now asks that question after the four forecasts. In period 21 of the lesson, keeping H and waiting earns 15 credit. Resuming I for four funds earns 16 because its docket is clear. Resuming F or G earns 14. Each files that day, and a returning judge joins the end of the roll, outside the draw. Running `npm run cards` checks each order against the same position. These scores cover the immediate review.
+
 ## Which priorities deserve space?
 
 Across 14 winning routes on five boards, keep the structural move and all subsequent orders through the next review fixed. Change the effective priority for this one period. Compare with Pressure. For Protect count a decision once if any eligible target changes the result.
@@ -33,7 +35,7 @@ Yes. In the [480-board comparison](balance/ATLAS-bench.json) 13 winning routes u
 
 Only offices buy extra hearings. A frontier judge changes which cases a slot can hear. To isolate that contribution, keep the seat in the roll, charge all the same obligations and turn off its ability to hear a case. With later orders fixed, silencing judges D through I broke 472, 478, 471, 471, 466 and 465 of 480 routes respectively. Every route was sensitive to at least one judge. None survived muting all six. Some plans lose funding for later instructions. This measures reliance on that hearing within a route, not whether a different policy could compensate.
 
-In the [phone trial](../playtest.html) open a full 13-card roll at 360 CSS pixels. Ask which judge sits next and whose case moves if the judge goes home. Exported responses include actual viewport, smallest target width and height, inspection taps and any overflow. A simulated export checks the measurement code. Physical legibility and targeting still need real readers.
+In headless Chromium the [full roll](../playtest.html) kept all 13 targets at least 44 × 44 CSS pixels across 14 viewport widths from 280 to 1,280 pixels and four root font sizes (16, 20, 24 and 32 pixels). The specialty labels stayed on one line and the page fit each width. At 360 pixels with default text, a simulated touch session exported a minimum target of 45 × 68 pixels and recorded inspections of slots 5 and 13. Physical legibility and targeting still need real readers.
 
 ### Checking the full set
 
