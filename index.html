@@ -18,8 +18,11 @@
     <div class="board">
       <div class="line" id="stakes" tabindex="-1"></div>
       <div class="stats" id="score"></div>
+      <section id="bench" aria-label="Sittings through review"></section>
+      <svg id="paths" aria-hidden="true"></svg>
       <section id="estate" aria-label="County and clockwise roll">
         <div id="cities"></div>
+        <div id="echo" aria-label="Roll if waiting"></div>
         <div id="rail" role="group" aria-label="Judges clockwise from the crown"></div>
       </section>
       <div id="outposts">
@@ -28,11 +31,10 @@
       </div>
     </div>
     <div class="desk">
-      <section id="bench" aria-label="Sittings through review"></section>
       <section id="folio">
         <div class="line"><h2 id="site"></h2><span id="status"></span></div>
-        <div id="options"></div>
-        <div id="priority" role="group" aria-label="Free hearing priority"></div>
+        <div class="choices"><div id="options"></div>
+        <div id="priority" role="group" aria-label="Free hearing priority"></div></div>
         <div id="forecast" aria-live="polite"></div>
         <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
         <details data-wide><summary>Clerk’s forecast</summary><div id="wait"></div><div id="files"></div><p id="surges"></p></details>
@@ -43,7 +45,7 @@
         <p>Tap a district or office to draft an order. An adjacent city costs three funds to join. Each office costs five and adds a draw. Delegation costs one, sends the judge home and locks recall for three periods. Recall costs two plus autonomy, which grows by one per local hearing up to three.</p>
         <p>Tap a waiting judge to bring them to the front for one fund. The roll travels clockwise from the crown. Gold frames sit today. Drag a waiting judge to the crown or a city to the local bench. Tap a city and Delegate for the same effect. Judges hear one matching case and move to the back. Senior justices hear any case.</p>
         <p>Pressure serves the largest backlog first. Age chooses the oldest case. Protect a site to serve it first whenever possible. Each site with two or more cases left costs one trust. Losing all trust ends the campaign.</p>
-        <p>Protect prioritizes the selected site. Tap Protect again to choose a different direct site without replacing your order. The small grey letters and pale paper counts show the unchanged roll and review backlogs. Red dates warn of extra filings. Draft figures assume you wait with Pressure after today until the next review.</p>
+        <p>Protect prioritizes the selected site. Tap Protect again to choose a different direct site without replacing your order. Select a date for its hearing arrows. The faint portraits and pale paper stacks show the unchanged roll and review backlogs. Red dates warn of extra filings. Draft figures assume you wait with Pressure after today until the next review.</p>
       </details>
       <a href="playtest.html">Blind forecast trial →</a>
     </div>
