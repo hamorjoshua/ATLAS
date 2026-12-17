@@ -1,8 +1,13 @@
-# ATLAS
-Administrative overextension
+# ATLAS · The Common Bench
 
-Open [the offline trial](playtest.html) in a browser. Answer the four blind forecasts first. The review then asks you to choose a return for two different treasury requirements. Compare the credit earned today, the total over three reviews and the cash left after period 27.
+Open [the offline trial](playtest.html) directly. Answer four blind forecasts, then compare the return decisions under two treasury requirements. This is a short study of the roll. The complete 36-period campaign runs in the rules harness.
 
-**Save responses** downloads a local JSON file. Run `npm run results -- path/to/file.json` to score it. The optional comparison is counted separately. Older exports and sessions that skip it still score all four forecasts.
+**Save responses** downloads a local JSON file. Run `npm run results -- path/to/file.json` to score it. Run `npm run cards` to rebuild the trial and paper materials.
 
-Use `npm run cards` to rebuild the trial and `npm test` to check it. The [review figures](docs/Balance-Findings.md#the-period-21-return) come from the seed-zero lesson. No campaign rules changed.
+## Rules and checks
+
+[Rules 3](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md)
+
+Use Node.js 20 or newer. Run `npm test` for the rules and fixtures, then `npm run balance` for the three checks. No package installation is needed.
+
+The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including the archived studies, tools and route data. Inspect it with `git ls-tree -r --name-only lab-2026-12-17`.

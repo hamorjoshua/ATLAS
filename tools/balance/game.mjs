@@ -1,5 +1,5 @@
-export const rulesVersion=2, catalogSize=116640;
-export const targets=Object.freeze({"lesson":132,"standard":168,"distinction":185});
+export const rulesVersion=3, catalogSize=116640;
+export const targets=Object.freeze({"lesson":132,"standard":162,"distinction":185});
 export const game='ATLAS', horizon=36, checkpoint=3;
 const letters='ABCDEFGHIJK';
 const names=[...letters,'W1','W2'];
@@ -16,7 +16,6 @@ const base=Array(36).fill('-');
 for (const [t,m] of Object.entries({1:'D',2:'E',4:'J',5:'F',7:'G',10:'H',13:'K',16:'I',
   17:'f',18:'i',19:'g'})) base[t-1]=m;
 export const lesson=base;
-export const references=['D E H:C G b I F h +H J:H f - K - @J +B - - @G b:D +B +F - @F - b:F +B a +A h:G d f +D @B b +B'.split(' ')];
 
 const perm=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[0,2,1],[1,0,2]];
 const neighbors=Array.from({length:9},(_,i)=>Array.from({length:9},(_,j)=>j)
@@ -33,9 +32,8 @@ export function scenario(seed) {
 }
 
 export function initial(z={}) {
-  const roll=[1,11,2,0,12], rotation=z.rotation??0;
-  const q=roll.slice(rotation).concat(roll.slice(0,rotation));
-  return {q,mode:[1,1,1,...Array(8).fill(0)],autonomy:Array(9).fill(0),
+  const q=[1,11,2,0,12];
+  return {q,period:0,recall:Array(9).fill(0),mode:[1,1,1,...Array(8).fill(0)],autonomy:Array(9).fill(0),
     load:Array.from({length:11},()=>[]),funds:10,trust:8,credit:0,lost:false};
 }
 const slots = s => 2+s.mode[9]+s.mode[10];
@@ -45,7 +43,7 @@ function available(s) {
   const cmds=['-'], active=[];
   for (let i=0;i<11;i++) {
     if (s.mode[i]===direct) active.push(names[i]);
-    else if (s.mode[i]===local && s.funds>=2+s.autonomy[i]) cmds.push('+'+names[i]);
+    else if (s.mode[i]===local && s.period+1>=s.recall[i] && s.funds>=2+s.autonomy[i]) cmds.push('+'+names[i]);
     else if (!s.mode[i] && (i>=9?s.funds>=5:s.funds>=3&&neighbors[i].some(j=>s.mode[j]===direct)))
       cmds.push(names[i]);
   }
@@ -74,7 +72,7 @@ export function orders(s) {
   return all;
 }
 export function step(prev,m,t,z) {
-  const s={...prev,q:prev.q.slice(),mode:prev.mode.slice(),autonomy:prev.autonomy.slice(),
+  const s={...prev,period:t,recall:prev.recall.slice(),q:prev.q.slice(),mode:prev.mode.slice(),autonomy:prev.autonomy.slice(),
     load:prev.load.map(row=>row.slice())};
   const [cmd,priority]=m.split(':'), protect=letters.indexOf(priority);
   const {mode,load,q,autonomy}=s;
@@ -87,12 +85,15 @@ export function step(prev,m,t,z) {
     const i=letters.indexOf(cmd.at(-1).toUpperCase());
     if (cmd===cmd.toLowerCase()) {
       mode[i]=local;
+      // Serve a complete three-period term, including the next review.
+      s.recall[i]=t+3;
       q.splice(q.indexOf(i),1);
       s.funds--;
     } else {
+      if(cmd[0]==='+'&&t<s.recall[i])throw RangeError('Delegation is still in force');
       s.funds-=cmd[0]==='+' ? 2+autonomy[i] : (i>=9 ? 5 : 3);
       mode[i]=direct;
-      if (i<9) autonomy[i]=0;
+      if (i<9) s.recall[i]=0;
       q.push(i);
     }
   }
@@ -109,8 +110,6 @@ export function step(prev,m,t,z) {
   for (let j=0;j<slots(s);j++) {
     const card=q.shift();
     q.push(card);
-    // In the bench study only, the missing judge still uses a slot.
-    if(z.absent===card || (z.absent==="frontier" && card>=3 && card<=8))continue;
     let best=-1;
     for (let i=0;i<11;i++) {
       if (mode[i]!==direct || !load[i].length || (card<11 && z.types[card]!==z.types[i])) continue;
@@ -148,29 +147,3 @@ export function rank(s,t) {
     + s.trust*(t<20?1:1.8) - 1.6*backlog + .2*Math.min(5,s.funds);
 }
 export const key = s => JSON.stringify(s);
-
-// Previously published stress plan, retained for comparisons.
-export const previousPlan='D E -:E J:C F -:A G c:F - H - - K - - I f i g - - - - - - - - - - - - - - - - -'.split(' ');
-
-// Include simple expansion policies in the transfer test, even when a
-// particular search strongly prefers expediting and rotating the roll.
-export const probes=[
-  ...[15,16,18].map(n=>lesson.map((m,i)=>i<n?m:'-')),
-  ...[0,1,2].map(k=>lesson.map((m,i)=>i<16?m:(i<19?['g','h','i'][(i-16+k)%3]:'-'))),
-  references[0].map(m=>m.split(':')[0])
-];
-
-// An affordability-aware policy used by both portability checks.
-export function follow(z,policy) {
-  let s=initial(z),i=0,j=0;
-  const plan=[];
-  for(let t=1;t<=36;t++){
-    let m='-';
-    if(i<policy.build.length && legal(s,policy.build[i])) m=policy.build[i++];
-    else if(i===policy.build.length && t>=policy.date && j<policy.give.length && legal(s,policy.give[j])) m=policy.give[j++];
-    plan.push(m);
-    s=step(s,m,t,z);
-    if(s.lost)break;
-  }
-  return plan;
-}

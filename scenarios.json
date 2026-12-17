@@ -1,9 +1,9 @@
 {
   "game": "ATLAS",
-  "rules": 2,
+  "rules": 3,
   "targets": {
     "lesson": 132,
-    "standard": 168,
+    "standard": 162,
     "distinction": 185
   },
   "boards": [
@@ -26,8 +26,7 @@
           1,
           2
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 1,
@@ -48,8 +47,7 @@
           1,
           0
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 2,
@@ -70,8 +68,7 @@
           0,
           1
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 3,
@@ -92,8 +89,7 @@
           1,
           2
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 4,
@@ -114,8 +110,7 @@
           1,
           0
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 5,
@@ -136,8 +131,7 @@
           0,
           1
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 6,
@@ -158,8 +152,7 @@
           1,
           2
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 7,
@@ -180,8 +173,7 @@
           1,
           0
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 8,
@@ -202,8 +194,7 @@
           0,
           1
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 9,
@@ -224,8 +215,7 @@
           1,
           2
         ]
-      },
-      "distinctionVerified": false
+      }
     },
     {
       "seed": 10,
@@ -246,8 +236,7 @@
           1,
           0
         ]
-      },
-      "distinctionVerified": true
+      }
     },
     {
       "seed": 11,
@@ -268,8 +257,7 @@
           0,
           1
         ]
-      },
-      "distinctionVerified": true
+      }
     }
   ]
 }
