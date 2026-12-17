@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as g from './game.mjs';
+import {replay,search} from './search.mjs';
+const z=g.scenario(0);
+function play(plan,scenario=z) {
+  let s=g.initial(scenario);
+  for(const [i,m] of plan.entries()) {
+    assert(g.orders(s,i+1,scenario).includes(m));
+    s=g.step(s,m,i+1,scenario);
+    if(s.lost) break;
+  }
+  return s;
+}
+
+test('all reference solutions replay as wins',()=>{
+  for (const plan of g.references) assert(replay(plan,z).win);
+});
+test('distinct layouts and deterministic step without input mutation',()=>{
+  const layouts=new Set();
+  for(let i=0;i<1296;i++) layouts.add(JSON.stringify(g.scenario(i)));
+  assert.equal(layouts.size,1296);
+  for(let i=0;i<8;i++) {
+    const board=g.scenario(i),s=g.initial(board);
+    const before=JSON.stringify([board,s]),m=g.orders(s,1,board).at(-1);
+    const first=g.step(s,m,1,board);
+    assert.deepEqual(g.step(s,m,1,board),first);
+    assert.equal(JSON.stringify([board,s]),before);
+  }
+});
+test('search discovers a winning route on a generated board and reproduces it',()=>{
+  const board=g.scenario(2);
+  const r=search(board,48);
+  assert(r.found>0);
+  for (const ex of r.examples) assert.deepEqual(replay(ex.plan,board),ex.score);
+});
+
+test('review scores, finances and stress failure',()=>{
+  const p=g.references[0];
+  assert.deepEqual([12,24,36].map(n=>play(p.slice(0,n)).credit),[34,84,142]);
+  const s=play(p);
+  assert.deepEqual([s.funds,s.trust,s.autonomy[5]],[40,8,3]);
+  assert.equal(replay(p.slice(0,16).concat(Array(20).fill('-')),z).failed,27);
+});
+test('only direct cards circulate and local service increases the recall price',()=>{
+  const s=play(g.references[0].slice(0,24));
+  assert(!s.q.includes(5));
+  const r=g.step(s,'+F',25,z);
+  assert.equal(s.funds-r.funds,5);
+  assert.equal(r.q.filter(v=>v===5).length,1);
+  assert.equal(r.autonomy[5],0);
+  assert(!g.orders(r,26,z).includes('@'+[...'ABCDEFGHIJK','W1','W2'][r.q[0]]));
+});
+test('fast legality agrees with all enumerated priorities on a replay',()=>{
+  const plan=g.references[0];
+  let s=g.initial(z);
+  for(const [i,m] of plan.entries()) {
+    const orders=g.orders(s);
+    assert(orders.every(a=>g.legal(s,a)));
+    for (const a of ['-:A','@W1:age','-:J','+D:D','D:K','d:D','+C','G:C','H']) {
+      assert.equal(g.legal(s,a),orders.includes(a));
+    }
+    s=g.step(s,m,i+1,z);
+  }
+});
