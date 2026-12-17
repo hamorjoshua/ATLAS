@@ -28,7 +28,7 @@ Compare the first integration, office date and first delegated specialist. Test 
 
 The board has three rows, `ABC / DEF / GHI`. Each site touches only its horizontal and vertical neighbors. A, B and C start under direct control. The rest are available. A link grants access for expansion. Service itself can cross any distance.
 
-Each cell gives the site, the service type it both supplies and needs, and the due period within each group of three. The site letter identifies the source of its card, even when several cards do the same work.
+The **assize calendar** sets a recurring date for each city, once every three periods. Each cell gives the site, the service type it both supplies and needs, and the due period within each group of three. The site letter identifies the source of its card, even when several cards do the same work.
 
 | Row | Left | Center | Right |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Start at the opening of period 1 with 10 funds, 8 confidence out of 8, zero cred
 | Card ID | B | W1 | C | A | W2 |
 | Can serve | Y | Any | Z | X | Any |
 
-W1 and W2 are permanent generalists. Every other card has exactly one source. A site or office keeps a dated list of unmet tasks in creation order. Each task takes one matching card. Multiple tasks can be cleared at a site in one period.
+W1 and W2 are permanent generalists. In The Common Bench they are the federation’s two senior justices. Neither belongs to a city, so both stay on the roll through every delegation. Every other card has exactly one source. A site or office keeps a dated list of unmet tasks in creation order. Each task takes one matching card. Multiple tasks can be cleared at a site in one period.
 
 ## 3. What the player controls
 
