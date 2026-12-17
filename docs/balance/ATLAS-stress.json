@@ -1,6 +1,68 @@
 {
   "game": "ATLAS",
-  "plan": [
+  "version": 2,
+  "size": 116640,
+  "targets": {
+    "lesson": 132,
+    "standard": 168,
+    "distinction": 185
+  },
+  "strict": {
+    "plan": [
+      "D",
+      "E",
+      "H:C",
+      "G",
+      "b",
+      "I",
+      "F",
+      "h",
+      "+H",
+      "J:H",
+      "f",
+      "-",
+      "K",
+      "-",
+      "@J",
+      "+B",
+      "-",
+      "-",
+      "@G",
+      "b:D",
+      "+B",
+      "+F",
+      "-",
+      "@F",
+      "-",
+      "b:F",
+      "+B",
+      "a",
+      "+A",
+      "h:G",
+      "d",
+      "f",
+      "+D",
+      "@B",
+      "b",
+      "+B"
+    ],
+    "progress": [
+      1
+    ],
+    "training": {
+      "total": 48,
+      "wins": 1,
+      "illegal": 47,
+      "losses": 0
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 0,
+      "illegal": 480,
+      "losses": 0
+    }
+  },
+  "previousPlan": [
     "D",
     "E",
     "-:E",
@@ -38,17 +100,10 @@
     "-",
     "-"
   ],
-  "progress": [
-    32,
-    39,
-    42,
-    44,
-    45
-  ],
-  "training": 48,
-  "heldOut": 1248,
-  "heldOutWins": 1163,
-  "heldOutIllegal": 83,
-  "total": 1296,
-  "totalWins": 1208
+  "previousOnNewBoards": {
+    "total": 480,
+    "wins": 0,
+    "illegal": 52,
+    "losses": 428
+  }
 }

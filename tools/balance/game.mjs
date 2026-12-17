@@ -1,12 +1,22 @@
+export const rulesVersion=2, catalogSize=116640;
+export const targets=Object.freeze({"lesson":132,"standard":168,"distinction":185});
 export const game='ATLAS', horizon=36, checkpoint=3;
 const letters='ABCDEFGHIJK';
 const names=[...letters,'W1','W2'];
-const type='XYZYXZXZYXY';
+// Preserve the three founders and offices. Permute two judges of each
+// specialty across the six cities beyond the founding row.
+const frontier=[];
+function deal(prefix,bag) {
+  if(!bag) frontier.push(prefix);
+  for(const c of new Set(bag)) deal(prefix+c,bag.replace(c,''));
+}
+deal('','YXZXZY');
 const direct=1, local=2;
 const base=Array(36).fill('-');
 for (const [t,m] of Object.entries({1:'D',2:'E',4:'J',5:'F',7:'G',10:'H',13:'K',16:'I',
   17:'f',18:'i',19:'g'})) base[t-1]=m;
-export const references=[base];
+export const lesson=base;
+export const references=['D E H:C G b I F h +H J:H f - K - @J +B - - @G b:D +B +F - @F - b:F +B a +A h:G d f +D @B b +B'.split(' ')];
 
 const perm=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[0,2,1],[1,0,2]];
 const neighbors=Array.from({length:9},(_,i)=>Array.from({length:9},(_,j)=>j)
@@ -18,7 +28,8 @@ export function scenario(seed) {
     due.push(...perm[id%6].map(x=>row[x]));
     id=Math.floor(id/6);
   }
-  return {due, pressureRows:perm[id].map(v=>(v+1)%3).slice(0,2)};
+  const index=(Math.floor(seed/1296)+17*(seed%1296))%frontier.length;
+  return {due, types:'XYZ'+frontier[index]+'XY', pressureRows:perm[id].map(v=>(v+1)%3).slice(0,2)};
 }
 
 export function initial(z={}) {
@@ -100,7 +111,7 @@ export function step(prev,m,t,z) {
     q.push(card);
     let best=-1;
     for (let i=0;i<11;i++) {
-      if (mode[i]!==direct || !load[i].length || (card<11 && type[card]!==type[i])) continue;
+      if (mode[i]!==direct || !load[i].length || (card<11 && z.types[card]!==z.types[i])) continue;
       if (i===protect) { best=i; break; }
       if (best<0) { best=i; continue; }
       const age=load[i][0]-load[best][0], size=load[best].length-load[i].length;
@@ -120,10 +131,12 @@ export function step(prev,m,t,z) {
   }
   return s;
 }
-export function verdict(s) {
+export function verdict(s,level='standard') {
+  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
+  const target=targets[level];
   const held=s.mode.slice(0,9).filter(Boolean).length;
   const central=s.mode.slice(0,9).filter(v=>v===direct).length;
-  return {win:!s.lost && held>=8 && central>=5 && s.credit>=132,credit:s.credit,
+  return {win:!s.lost && held>=8 && central>=5 && s.credit>=target,credit:s.credit,
     held,central,trust:s.trust,funds:s.funds};
 }
 export function rank(s,t) {
@@ -133,3 +146,29 @@ export function rank(s,t) {
     + s.trust*(t<20?1:1.8) - 1.6*backlog + .2*Math.min(5,s.funds);
 }
 export const key = s => JSON.stringify(s);
+
+// Previously published stress plan, retained for comparisons.
+export const previousPlan='D E -:E J:C F -:A G c:F - H - - K - - I f i g - - - - - - - - - - - - - - - - -'.split(' ');
+
+// Include simple expansion policies in the transfer test, even when a
+// particular search strongly prefers expediting and rotating the roll.
+export const probes=[
+  ...[15,16,18].map(n=>lesson.map((m,i)=>i<n?m:'-')),
+  ...[0,1,2].map(k=>lesson.map((m,i)=>i<16?m:(i<19?['g','h','i'][(i-16+k)%3]:'-'))),
+  references[0].map(m=>m.split(':')[0])
+];
+
+// An affordability-aware policy used by both portability checks.
+export function follow(z,policy) {
+  let s=initial(z),i=0,j=0;
+  const plan=[];
+  for(let t=1;t<=36;t++){
+    let m='-';
+    if(i<policy.build.length && legal(s,policy.build[i])) m=policy.build[i++];
+    else if(i===policy.build.length && t>=policy.date && j<policy.give.length && legal(s,policy.give[j])) m=policy.give[j++];
+    plan.push(m);
+    s=step(s,m,t,z);
+    if(s.lost)break;
+  }
+  return plan;
+}

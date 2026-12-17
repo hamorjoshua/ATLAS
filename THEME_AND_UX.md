@@ -82,6 +82,12 @@ In the final account, let the player open the record of the judge who acted most
 
 ## First playtest
 
+### Thirteen judges at phone width
+
+Open [the four bench decisions](playtest.html). At 360 CSS pixels the full roll uses seven numbered cards above six, with a second line for specialty. Highlight today’s draw and give each card an inspection target at least 44 pixels wide. Reading order runs left to right across the first row, then the second. Ask who sits fifth and thirteenth, and whether either sits today. Record missed taps, time, zoom and any mistaken row break. Check with enlarged text and a screen reader on a real phone.
+
+Keep Pressure as the starting policy. Tap a city to preview Protect and the displaced hearing at the next assize. Put Age in the priority sheet. A free policy change deserves the player’s attention when the review actually changes. The inspection line should name the judge, the case it takes and the case it leaves.
+
 > Show an idle toll judge beside a missed water case. Can the player explain the miss and locate the next eligible judge without opening the guide?
 
 ### Before the first order
@@ -100,7 +106,7 @@ Resume a saved position with two decisions already in motion. Ask the player to 
 
 ### One place worth remembering
 
-Crown & Shire lets a particular reeve remember an injury. Trucks & Stuff lets a carrier’s performance in a different market change the patience of this one. In each game a place acquires a past. On return, show the name, the pressure and the earlier choice that produced it.
+When a player returns to a city, show the last hearing it missed and the judge who served another city instead. Keep the old queue available from that hearing.
 
 ### One habit to carry between games
 

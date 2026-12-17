@@ -36,14 +36,14 @@ test('search discovers a winning route on a generated board and reproduces it',(
 });
 
 test('review scores, finances and stress failure',()=>{
-  const p=g.references[0];
+  const p=g.lesson;
   assert.deepEqual([12,24,36].map(n=>play(p.slice(0,n)).credit),[34,84,142]);
   const s=play(p);
   assert.deepEqual([s.funds,s.trust,s.autonomy[5]],[40,8,3]);
   assert.equal(replay(p.slice(0,16).concat(Array(20).fill('-')),z).failed,27);
 });
 test('only direct cards circulate and local service increases the recall price',()=>{
-  const s=play(g.references[0].slice(0,24));
+  const s=play(g.lesson.slice(0,24));
   assert(!s.q.includes(5));
   const r=g.step(s,'+F',25,z);
   assert.equal(s.funds-r.funds,5);
@@ -61,5 +61,17 @@ test('fast legality agrees with all enumerated priorities on a replay',()=>{
       assert.equal(g.legal(s,a),orders.includes(a));
     }
     s=g.step(s,m,i+1,z);
+  }
+});
+
+test('the lesson misses Standard and each frontier has two of each specialty',()=>{
+  assert(!replay(g.lesson,z).win);
+  assert(g.verdict(play(g.lesson),'lesson').win);
+  assert.equal(replay(g.references[0],z).credit,191);
+  const boards=Array.from({length:90},(_,i)=>g.scenario(1296*i));
+  assert.equal(new Set(boards.map(b=>b.types)).size,90);
+  for(const b of boards){
+    assert.deepEqual(b.due,z.due);
+    assert.equal([...b.types.slice(3,9)].sort().join(''),'XXYYZZ');
   }
 });

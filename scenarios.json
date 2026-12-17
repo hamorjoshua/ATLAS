@@ -1,0 +1,275 @@
+{
+  "game": "ATLAS",
+  "rules": 2,
+  "targets": {
+    "lesson": 132,
+    "standard": 168,
+    "distinction": 185
+  },
+  "boards": [
+    {
+      "seed": 0,
+      "scenario": {
+        "due": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZYXZXZYXY",
+        "pressureRows": [
+          1,
+          2
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 1,
+      "scenario": {
+        "due": [
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZYZXYZXXY",
+        "pressureRows": [
+          1,
+          0
+        ]
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 2,
+      "scenario": {
+        "due": [
+          3,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZXYZYXZXY",
+        "pressureRows": [
+          0,
+          1
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 3,
+      "scenario": {
+        "due": [
+          3,
+          2,
+          1,
+          3,
+          2,
+          1,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZXZZYXYXY",
+        "pressureRows": [
+          1,
+          2
+        ]
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 4,
+      "scenario": {
+        "due": [
+          1,
+          3,
+          2,
+          1,
+          3,
+          2,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZZYZYXXXY",
+        "pressureRows": [
+          1,
+          0
+        ]
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 5,
+      "scenario": {
+        "due": [
+          2,
+          1,
+          3,
+          2,
+          1,
+          3,
+          3,
+          1,
+          2
+        ],
+        "types": "XYZZZYXYXXY",
+        "pressureRows": [
+          0,
+          1
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 6,
+      "scenario": {
+        "due": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          1,
+          2,
+          3
+        ],
+        "types": "XYZYZXXZYXY",
+        "pressureRows": [
+          1,
+          2
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 7,
+      "scenario": {
+        "due": [
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "types": "XYZYYZZXXXY",
+        "pressureRows": [
+          1,
+          0
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 8,
+      "scenario": {
+        "due": [
+          3,
+          1,
+          2,
+          3,
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "types": "XYZXZYYXZXY",
+        "pressureRows": [
+          0,
+          1
+        ]
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 9,
+      "scenario": {
+        "due": [
+          3,
+          2,
+          1,
+          1,
+          3,
+          2,
+          1,
+          2,
+          3
+        ],
+        "types": "XYZZYXZYXXY",
+        "pressureRows": [
+          1,
+          2
+        ]
+      },
+      "distinctionVerified": false
+    },
+    {
+      "seed": 10,
+      "scenario": {
+        "due": [
+          1,
+          3,
+          2,
+          2,
+          1,
+          3,
+          1,
+          2,
+          3
+        ],
+        "types": "XYZZXXZYYXY",
+        "pressureRows": [
+          1,
+          0
+        ]
+      },
+      "distinctionVerified": true
+    },
+    {
+      "seed": 11,
+      "scenario": {
+        "due": [
+          2,
+          1,
+          3,
+          1,
+          2,
+          3,
+          2,
+          3,
+          1
+        ],
+        "types": "XYZYXXZYZXY",
+        "pressureRows": [
+          0,
+          1
+        ]
+      },
+      "distinctionVerified": true
+    }
+  ]
+}
