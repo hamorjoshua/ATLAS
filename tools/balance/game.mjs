@@ -109,6 +109,8 @@ export function step(prev,m,t,z) {
   for (let j=0;j<slots(s);j++) {
     const card=q.shift();
     q.push(card);
+    // In the bench study only, the missing judge still uses a slot.
+    if(z.absent===card || (z.absent==="frontier" && card>=3 && card<=8))continue;
     let best=-1;
     for (let i=0;i<11;i++) {
       if (mode[i]!==direct || !load[i].length || (card<11 && z.types[card]!==z.types[i])) continue;

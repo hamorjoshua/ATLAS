@@ -6,7 +6,7 @@ ATLAS is a repository codename. All labels below describe functions. Setting, hi
 
 ## 1. What makes the game work
 
-**Core.** Expansion changes both the obligations you must meet and the order in which you can meet them. A territory contributes a useful specialist to a circulating queue. It also acquires a permanent claim on service. The specialist can work anywhere with the same requirement. The new claim belongs to one place.
+**Core.** Expansion changes both the obligations you must meet and the order in which you can meet them. A city contributes a specialist to the rotating bench. The judge changes which cases can be heard. Only opening an office adds a daily hearing. It also acquires a permanent claim on service. The specialist can work anywhere with the same requirement. The new claim belongs to one place.
 
 The player chooses the shape of the administration. It keeps working when left alone. A sound policy should carry several periods, then fail for a reason the player can recognize. A card that arrives just after a deadline can be more damaging than a missing card. Bringing more work into the system can actually solve this by changing the rotation.
 
@@ -28,7 +28,7 @@ Standard is the default for balance tests. All other victory conditions apply at
 
 ### Before building the interface
 
-Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/ATLAS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
+For a generated campaign use `deal(seed, proof)` from [the verified dealer](tools/balance/deal.mjs). Show the requested board only after a legal Standard win replays. On a search miss report the seed as unresolved. Never silently reroll. Keep the 12 [verified playtest boards](scenarios.json) as teaching fixtures. Each has [two winning lines](docs/balance/ATLAS-routes.json) with different opening orders and different positions at the first checkpoint. See [the audit](BALANCE.md) for coverage beyond those fixtures. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
 Compare delegation dates with an order that waits until it is affordable. Count structural routes separately from free priority changes. Use the [13-card trial](playtest.html) before freezing the phone layout.
 
@@ -71,7 +71,7 @@ A locally controlled site cannot serve as the point of origin for further integr
 The player can also choose one **standing priority** at no cost. Keep it until changed. During a draft, changing priority recomputes every assignment. There is no need to tap each task.
 
 - **Pressure** selects the largest backlog, then the oldest first task, then ascending source ID. This is the default.
-- **Age** selects the oldest first task, then the largest backlog, then ascending ID.
+- **Age** remains available in details for existing replays. It selects the oldest first task, then the largest backlog, then ascending ID.
 - **Protect** names one current direct site or office. Clear its matching work first, then use Pressure. Fall back to Pressure permanently if it leaves central control.
 
 ## 4. Resolution of one period

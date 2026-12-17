@@ -8,6 +8,14 @@ Lesson 132 · Standard 168 · Distinction 185
 
 All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 116,640 possible generator inputs. Each has two [verified routes](docs/balance/ATLAS-routes.json) with different opening orders and different positions at turn 3. In this set 7 boards have a recorded Distinction route. An unverified medal can still be possible.
 
+## Generated campaigns
+
+A legal Standard route was verified for **116,640 of 116,640** inputs. See [the full result](docs/balance/ATLAS-cover.json). The 12 training fixtures serve a different purpose. The full check includes every seed, even when a particular strategy makes it easy.
+
+Use `npm run deal -- 0` with any seed in range. The dealer checks the exact board and withholds the solution. A verified Distinction is sufficient evidence to offer it. A missing medal is inconclusive. A failed check never replaces a requested seed. Run `npm run cover` for the full catalogue. The separate `npm run audit` stores the 480 evaluation routes.
+
+Run `npm run bench` to remove Age and to silence frontier judges one at a time. The six proof files are indexed by founding dates. The cover command replays all of them. The much slower rebuild command searches from scratch and writes a separate report.
+
 ## Reproduce the checks
 
 Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
@@ -45,7 +53,7 @@ Choose a script on seeds 0–47 from the reference and comparison pool and try u
 
 Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the policy that waits for funds produced 2 wins, 22 losses and 0 illegal continuations. The [independent lines](docs/balance/ATLAS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the policy that waits for funds produced 2 wins, 22 losses and 0 illegal continuations. The [independent lines](docs/balance/ATLAS-validation.json) let a reviewer replay an alternative when a script fails. The full catalogue audit above checks existence separately.
 
 ## First play
 
