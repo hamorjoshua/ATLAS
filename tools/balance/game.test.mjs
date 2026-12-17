@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
+import {references} from './checks.mjs';
 const z=g.scenario(0);
 function play(plan,scenario=z) {
   let s=g.initial(scenario);
@@ -18,8 +19,8 @@ function play(plan,scenario=z) {
   return s;
 }
 
-test('all reference solutions replay as wins',()=>{
-  for (const plan of g.references) assert(replay(plan,z).win);
+test('the historical shortcut fails the new recall lock',()=>{
+  assert.equal(replay(references[0],z).illegal,9);
 });
 test('the offline trial and paper cards match the verified lesson and return choices',t=>{
   const cwd=mkdtempSync(join(tmpdir(),'atlas-cards-'));
@@ -63,11 +64,11 @@ test('only direct cards circulate and local service increases the recall price',
   const r=g.step(s,'+F',25,z);
   assert.equal(s.funds-r.funds,5);
   assert.equal(r.q.filter(v=>v===5).length,1);
-  assert.equal(r.autonomy[5],0);
+  assert.equal(r.autonomy[5],3);
   assert(!g.orders(r,26,z).includes('@'+[...'ABCDEFGHIJK','W1','W2'][r.q[0]]));
 });
 test('fast legality agrees with all enumerated priorities on a replay',()=>{
-  const plan=g.references[0];
+  const plan=g.lesson;
   let s=g.initial(z);
   for(const [i,m] of plan.entries()) {
     const orders=g.orders(s);
@@ -82,7 +83,7 @@ test('fast legality agrees with all enumerated priorities on a replay',()=>{
 test('the lesson misses Standard and each frontier has two of each specialty',()=>{
   assert(!replay(g.lesson,z).win);
   assert(g.verdict(play(g.lesson),'lesson').win);
-  assert.equal(replay(g.references[0],z).credit,191);
+
   const boards=Array.from({length:90},(_,i)=>g.scenario(1296*i));
   assert.equal(new Set(boards.map(b=>b.types)).size,90);
   for(const b of boards){
@@ -97,12 +98,38 @@ test('the treasury condition changes the best return over the next three reviews
   const {options,prompts}=pack.cases.find(c=>c.id==='recall').followUp;
   const prefix=g.lesson.slice(0,20);
   const start=play(prefix);
-  const expected=['-','+F','+G','+I'].map(order=>{
+  const expected=['-','+F','+I'].map(order=>{
     const line=[...prefix,order];
     const last=play([...line,...Array(6).fill('-')]);
     return [play(line).credit-start.credit,last.credit-start.credit,last.funds];
   });
-  assert.deepEqual(expected,[[15,45,23],[14,42,19],[14,46,22],[16,48,22]]);
+  assert.deepEqual(expected,[[15,45,23],[14,42,19],[16,48,22]]);
   assert.deepEqual(options.map(row=>[row.today,row.credit,row.funds]),expected);
   assert.deepEqual(prompts.map(item=>options[item.key].name),['Resume I','Wait']);
+});
+
+test('delegation spans three periods including review and a return keeps autonomy',()=>{
+  for(const [t,city] of [[17,'F'],[18,'I'],[19,'G']]){
+    const cmd='+'+city;
+    for(const delay of [1,2]){
+      const s=play(g.lesson.slice(0,t+delay-1));
+      assert(!g.legal(s,cmd));
+      assert.throws(()=>g.step(s,cmd,t+delay,z),RangeError);
+      assert(!g.legal(s,cmd+':'+city));
+      assert(!g.orders(s).includes(cmd));
+    }
+    const s=play(g.lesson.slice(0,t+2));
+    assert(g.legal(s,cmd));
+    const j='ABCDEFGHI'.indexOf(city);
+    assert.equal(g.step(s,cmd,t+3,z).autonomy[j],s.autonomy[j]);
+  }
+});
+
+test('the twelve seed fixtures match the rules and targets',()=>{
+  const data=JSON.parse(readFileSync(new URL('../../scenarios.json',import.meta.url)));
+  assert.equal(data.rules,g.rulesVersion);
+  assert.equal(data.game,g.game);
+  assert.deepEqual(data.targets,g.targets);
+  assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
+  for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });

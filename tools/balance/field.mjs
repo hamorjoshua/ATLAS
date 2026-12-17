@@ -1,10 +1,7 @@
-// Shared test runner. Edit the source in MIDAS, then run npm run kit -- --write.
 import {readFileSync,writeFileSync} from 'node:fs';
 const letters='ABCD';
 function board(c) {
-  if(c.roll)return 'In draw order, with '+c.draws+' sitting today\n\n'+c.roll.map(([id,skill],i)=>(i+1)+'. '+id+' · '+skill).join('\n');
-  return '| Building | Top name | Height |\n|---|---|---|\n'+
-    c.rows.map(([id,name,height,need])=>'| '+id+' | '+name+' | '+height+' of '+need+' |').join('\n');
+  return 'In draw order, with '+c.draws+' sitting today\n\n'+c.roll.map(([id,skill],i)=>(i+1)+'. '+id+' · '+skill).join('\n');
 }
 export function publish(pack) {
   const {game,title,guide,note,cases}=pack;

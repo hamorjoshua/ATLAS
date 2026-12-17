@@ -12,16 +12,16 @@ const before=n=>g.lesson.slice(0,n).reduce((s,m,i)=>act(s,m,i+1),g.initial(z));
 const early=before(2),wait=act(early,'-',3),protect=act(early,'-:C',3);
 const full=before(16),late=before(20);
 const keep=act(late,'-',21),home=act(late,'h',21);
-const resumeF=act(late,'+F',21),resumeG=act(late,'+G',21),resumeI=act(late,'+I',21);
+const resumeF=act(late,'+F',21),resumeI=act(late,'+I',21);
 if(wait.credit!==8||wait.load[2].length!==1||protect.credit!==10||full.q.length!==13||full.q.indexOf(12)!==4||
    home.load[2].length!==1 || keep.load[2].length!==0 || keep.credit-home.credit!==3)
   throw Error('A study answer changed');
-if(keep.credit-late.credit!==15 || resumeF.credit!==keep.credit-1 || resumeG.credit!==keep.credit-1 ||
-   resumeI.credit!==keep.credit+1 || resumeF.load[5][0]!==21 || resumeG.load[6][0]!==21 ||
+if(keep.credit-late.credit!==15 || resumeF.credit!==keep.credit-1 || g.legal(late,'+G') ||
+   resumeI.credit!==keep.credit+1 || resumeF.load[5][0]!==21 ||
    resumeI.load[8].length || 2+late.autonomy[8]!==4)
   throw Error('Check the period 21 return comparison');
-// Keep the same waiting policy after period 21 in all four branches.
-const returns=['-','+F','+G','+I'].map(order=>{
+// Keep the same waiting policy after period 21 in all three branches.
+const returns=['-','+F','+I'].map(order=>{
   let state=act(late,order,21);
   const today=state.credit-late.credit;
   const cost=order==='-'?0:2+late.autonomy[ids.indexOf(order[1])];
@@ -57,12 +57,12 @@ const cases=[
    answers:['E hears the case','It misses review','W1 hears the case'],key:1,
    why:'H would have heard Cairn. W1 takes an older case. E cannot hear water disputes. Total review credit falls from 15 to 12.',
    followUp:{
-     facts:'Keep H on the bench. F and G can clear a case locally today. I has no case. A returning judge goes to the back of the roll. A clear city earns one credit locally or two on the bench. Central clearances also earn one fund.',
+     facts:'Keep H on the bench. F can clear a case locally today. G is committed through review and cannot return until period 22. I has no case. A returning judge goes to the back of the roll. A clear city earns one credit locally or two on the bench. Central clearances also earn one fund.',
      question:'Which order earns the most credit through period 27?',
      instructions:'Spend from five funds now, then wait through reviews 21, 24 and 27. Compare both treasury requirements. The reserve applies only at the end.',
      options:returns.map(row=>({...row,summary:['Today · '+row.today+' credit',
        'Through 27 · '+row.credit+' credit','Left · '+row.funds+' funds']})), prompts,
-     answer:'I is clear, so returning it raises today’s credit from 15 to 16. F or G loses its local hearing and earns 14 in total today. Over three reviews I gains three credit over waiting but leaves one fewer fund. Only waiting preserves 23.'
+     answer:'I is clear, so returning it raises today’s credit from 15 to 16. F loses its local hearing and earns 14 in total today. Over three reviews I gains three credit over waiting but leaves one fewer fund. Only waiting preserves 23.'
    }}
 ];
 publish({game:g.game,title:'The Common Bench',cases,

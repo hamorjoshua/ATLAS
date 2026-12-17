@@ -9,20 +9,7 @@
   "scripts": {
     "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
-    "report": "node tools/balance/report.mjs",
-    "deal": "node tools/balance/audit.mjs",
-    "audit": "node tools/balance/audit.mjs --audit",
-    "transfer": "node tools/balance/transfer.mjs",
-    "stress": "node tools/balance/stress.mjs",
-    "rotation": "node tools/balance/rotation.mjs",
-    "catalog": "node tools/balance/catalog.mjs",
-    "validation": "node tools/balance/validation.mjs",
-    "priority": "node tools/balance/priority.mjs",
-    "recipe": "node tools/balance/recipe.mjs",
     "cards": "node tools/balance/cards.mjs",
-    "results": "node tools/balance/results.mjs",
-    "bench": "node tools/balance/bench.mjs",
-    "cover": "node tools/balance/rolls.mjs",
-    "rebuild": "node tools/balance/cover.mjs"
+    "results": "node tools/balance/results.mjs"
   }
 }
