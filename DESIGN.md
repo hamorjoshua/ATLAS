@@ -14,6 +14,16 @@ There are three ways to manage pressure. Add capacity and inherit its maintenanc
 
 **Baseline.** The following board, costs, schedules and thresholds form one reproducible scenario. They are tuning proposals. Keep the two consequences of expansion together when testing changes.
 
+### Core scenario generation
+
+Seed zero preserves the reference campaign below. Permute each row’s three due dates independently. Assign the two pressure waves to two different rows. Keep dates, service types, opening sites and total scheduled work constant. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+
+### Before building the interface
+
+Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+
+Compare the first integration, office date and first delegated specialist. Test changing the placement of scarce specialists separately from the opening queue. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+
 ## 2. Starting position
 
 The board has three rows, `ABC / DEF / GHI`. Each site touches only its horizontal and vertical neighbors. A, B and C start under direct control. The rest are available. A link grants access for expansion. Service itself can cross any distance.
@@ -123,7 +133,7 @@ Persist period, funds, confidence, credit, priority, ordered card IDs, open offi
 1. Implement queue rotation, obligations and reviews. Reproduce the first three periods and show why C is late.
 2. Add local control and offices. Replay both complete trajectories and validate every intermediate balance.
 3. Build the portrait planner, history and offline resume. Compare a structural change with waiting using the same simulation.
-4. **Experiment.** Permute due periods within each row while preserving the row's set of dates. Compare policy performance across the resulting fixed scenarios. A second independent experiment can allow a local site to extend access for an extra autonomy cost. Keep each change separately measurable.
+4. Test local access at an additional autonomy cost as a separate rule change.
 
 The open balancing question is whether a second office remains an interesting commitment once delegation is understood. Measure office timing and total obligations before changing the price.
 
@@ -150,4 +160,4 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `atlas` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
-Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a review with a delegated site, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. These are targets for the future implementation.
+Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through a review with a delegated site, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.
