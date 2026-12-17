@@ -3,6 +3,12 @@ import {scenario,initial,lesson,step,orders,verdict,horizon,targets} from './too
 import {sitting} from './tools/balance/roll.mjs';
 import {createTips} from './tips.mjs';
 import {hints,lessonOrder} from './hints.mjs';
+import {report,outlook} from './tools/balance/story.mjs';
+import {tell,foresee} from './story-ui.mjs';
+import {createTerms} from './terms.mjs';
+import {glossary} from './glossary.mjs';
+
+createTerms(glossary);
 
 const guide=createTips('ATLAS',hints);
 const el=id=>document.getElementById(id);
@@ -10,7 +16,7 @@ const board=scenario(0);
 const ids=[...'ABCDEFGHIJK','W1','W2'];
 const names=['Ashby','Bell Quay','Cairn','Ferry End','Eastgate','Fenwick','Greyhithe','Hale','Ivel','Office J','Office K'];
 const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
-let history,site,command,priority,picking;
+let history,site,command,priority,picking,told=[];
 const order=()=>command+(priority?':'+priority:'');
 
 let unlocked=false;
@@ -19,6 +25,7 @@ function start(count){
   unlocked=false;
   history=[initial(board)];
   for(let t=1;t<=count;t++)history.push(step(history.at(-1),lesson[t-1],t,board));
+  told=[];
   reset();
 }
 
@@ -31,6 +38,7 @@ function reset(){
   priority='';
   picking=false;
   render();
+  tell(el('story'),told.at(-1)??null);
 }
 
 function papers(count,ghost=false){
@@ -122,7 +130,7 @@ function rail(preview,wait){
   }).join('');
   drawRoutes(0);
 }
-function folio(s,preview,wait,legal){
+function folio(s,preview,wait,legal,sittingWait){
   const id=ids[site],mode=s.mode[site];
   const btn=(m,label)=>legal.includes(m)?`<button data-order="${m}" aria-pressed="${command===m}">${label}</button>`:'';
   const canLocal=legal.includes(id.toLowerCase());
@@ -144,7 +152,7 @@ function folio(s,preview,wait,legal){
     const row=board.pressureRows[t===29||t===35?1:0];
     return t+' ('+ids.slice(3*row,3*row+3).join('')+')';
   }).join(' · '):'No further surges.';
-  el('forecast').innerHTML=`<b>${r.lost?'Trust exhausted':'Review '+r.period}</b> · ${r.credit} credit (wait ${wait.credit})`;
+  foresee(el('forecast'),'If you seal:',outlook(s,preview,sittingWait,order()));
   el('wait').textContent=`Draft · ${r.funds} funds · ${r.trust} trust. Wait to period ${wait.period} · ${wait.credit} credit · ${wait.funds} funds · ${wait.trust} trust`;
   el('files').innerHTML=names.map((name,i)=>{
     const h=preview.hearings.filter(h=>h.site===i).map(h=>`File ${h.filed} → ${h.local?'home':ids[h.judge]}`);
@@ -183,7 +191,7 @@ function render(){
     return;
   }
   rail(preview,wait);
-  folio(s,preview,wait.review,legal);
+  folio(s,preview,wait.review,legal,wait);
 }
 
 document.addEventListener('click',e=>{
@@ -317,9 +325,12 @@ el('sign').onclick=()=>{
         delay+=28;
       });
     }
-  },()=>{history.push(turn.next);reset()});
+  },()=>{
+    told.push(report(history.at(-1),turn,order(),board));
+    history.push(turn.next);reset();tell(el('story'),told.at(-1),true);
+  });
 };
-el('undo').onclick=el('reopen').onclick=()=>{history.pop();reset();};
+el('undo').onclick=el('reopen').onclick=()=>{history.pop();told.pop();reset();};
 el('settings').onclick=()=>el('setup').showModal();
 el('close').onclick=()=>el('setup').close();
 start(0);

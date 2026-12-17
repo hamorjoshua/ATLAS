@@ -268,3 +268,4 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
   body::before { height:calc(env(safe-area-inset-top) + 12px) }
   header { padding-top:calc(env(safe-area-inset-top) + 28px) }
 }
+#forecast.outlook { text-align:left; font-weight:normal; padding:6px 10px 2px }

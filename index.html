@@ -14,6 +14,8 @@
   <title>The Common Bench · ATLAS</title>
   <link rel="stylesheet" href="board.css">
   <link rel="stylesheet" href="tips.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="terms.css">
   <script type="module" src="bench.mjs"></script>
 </head>
 <body>
@@ -39,11 +41,12 @@
       </div>
     </div>
     <div class="desk">
+      <section id="story" class="story" aria-live="polite" hidden></section>
       <section id="folio">
         <div class="line"><h2 id="site"></h2><span id="status"></span></div>
         <div class="choices"><div id="options"></div>
         <div id="priority" role="group" aria-label="Free hearing priority"></div></div>
-        <div id="forecast" aria-live="polite"></div>
+        <p id="forecast" class="outlook" aria-live="polite"></p>
         <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
         <details data-wide><summary>Clerk’s forecast</summary><div id="wait"></div><div id="files"></div><p id="surges"></p></details>
       </section>
@@ -69,7 +72,7 @@
 <dialog id="intro" aria-labelledby="bookTitle">
   <div class="painting"><span>ATLAS</span><h1 id="bookTitle">The Common Bench</h1></div>
   <p>Plan the next sitting. Keep trust alive and reach eight cities, five direct and 132 credit by the final review.</p>
-  <p class="tip">Tap a neighbour to join it, or bring a waiting judge to the crown. Seal the sitting to rotate the roll.</p>
+  <p class="tip">Tap a neighbour to join it, or bring a waiting judge to the crown. Seal the sitting to rotate the roll. Tap a dotted word, or press and hold a button, to see what it means.</p>
   <button class="primary" autofocus>Call the bench</button>
 </dialog>
 <button id="skip" hidden>Skip animation</button>
