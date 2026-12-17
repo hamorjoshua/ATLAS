@@ -133,3 +133,35 @@ test('the twelve seed fixtures match the rules and targets',()=>{
   assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
   for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });
+
+test('the clerk shows the actual draw and every legal draft agrees with the signed lesson',async()=>{
+  const {sitting}=await import('./roll.mjs');
+  const layout=g.scenario(0);
+  let s=g.initial(layout);
+  for(const [i,move] of g.lesson.entries()){
+    const before=structuredClone(s);
+    for(const order of g.orders(s)){
+      const draft=sitting(s,order,layout);
+      const next=g.step(s,order,i+1,layout);
+      assert.deepEqual(draft.next,next);
+      assert.deepEqual(draft.roll.slice(0,draft.draws),next.q.slice(-draft.draws));
+      assert(draft.hearings.every(h=>h.local||draft.roll.slice(0,draft.draws).includes(h.judge)));
+      assert(draft.review.lost||draft.review.period%3===0);
+      assert(draft.review.period<=i+3);
+    }
+    assert.deepEqual(s,before);
+    s=g.step(s,move,i+1,layout);
+  }
+  assert(g.verdict(s,'lesson').win);
+  assert.throws(()=>sitting(s,'-',layout));
+});
+
+test('period 16 opens on the four sitting judges and waits to the correct review',async()=>{
+  const {sitting}=await import('./roll.mjs');
+  const z=g.scenario(0);
+  const s=g.lesson.slice(0,15).reduce((s,m,i)=>g.step(s,m,i+1,z),g.initial(z));
+  const {roll,draws,review}=sitting(s,'-',z);
+  assert.equal(draws,4);
+  assert.deepEqual(roll.slice(0,draws),[1,7,6,11]);
+  assert.equal(review.credit-s.credit,8);
+});

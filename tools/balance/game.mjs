@@ -71,7 +71,7 @@ export function orders(s) {
   }
   return all;
 }
-export function step(prev,m,t,z) {
+export function step(prev,m,t,z,observe) {
   const s={...prev,period:t,recall:prev.recall.slice(),q:prev.q.slice(),mode:prev.mode.slice(),autonomy:prev.autonomy.slice(),
     load:prev.load.map(row=>row.slice())};
   const [cmd,priority]=m.split(':'), protect=letters.indexOf(priority);
@@ -103,6 +103,7 @@ export function step(prev,m,t,z) {
     if (i>=9 ? t%2===+(i===9) : z.due[i]===1+(t-1)%3) load[i].push(t);
     if (Math.floor(i/3)===row) load[i].push(t);
     if (mode[i]===local&&load[i].length) {
+      observe?.({judge:i,site:i,filed:load[i][0],local:true});
       load[i].shift();
       autonomy[i]=Math.min(3,autonomy[i]+1);
     }
@@ -118,7 +119,10 @@ export function step(prev,m,t,z) {
       const age=load[i][0]-load[best][0], size=load[best].length-load[i].length;
       if ((priority==='age'?(age||size):(size||age))<0) best=i;
     }
-    if (best>=0) load[best].shift();
+    if (best>=0) {
+      observe?.({judge:card,site:best,filed:load[best][0],local:false});
+      load[best].shift();
+    }
   }
   const over=load.filter(a=>a.length>=2).length;
   s.trust=Math.max(0,s.trust-over);
