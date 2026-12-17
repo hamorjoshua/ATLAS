@@ -2,7 +2,7 @@
 
 Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Common Bench** is the recommended direction for a first prototype. The setting and title remain open.
 
-[Full five-game study](docs/Five-Games-Theme-and-Interface-Studies.pdf) · ATLAS occupies pages 3–7.
+[Original five-game study · earlier terminology and rules](docs/Five-Games-Theme-and-Interface-Studies.pdf) · ATLAS occupies pages 3–7.
 
 ## 1. The Common Bench
 
@@ -12,7 +12,9 @@ Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **The Commo
 
 When a city joins the federation it earns the right to a regular hearing. It must also lend the court a judge. A city with a gift for settling toll disputes can clear a neighbor’s docket while its own appeals wait.
 
-The judges sit together in the capital. The map determines who can join next. The calendar determines who gets heard. Giving a city its own bench sends its judge home, leaving the other eight to discover how much they depended on her.
+The judges sit together in the capital. The map determines who can join next. The **assize calendar** fixes the date on which each city may file its cases. A city assigned the second sitting files in periods 2, 5, 8 and so on. An older case can still be waiting when the next assize comes around. Giving a city its own bench sends its judge home, leaving the other eight to discover how much they depended on her.
+
+The federation appoints **two senior justices**, W1 and W2. They can hear any case and belong to no city. A city can recall its own judge. Both senior justices stay on the roll.
 
 Open a central office and you get an extra judge each sitting, along with another docket. Local judges become costlier to recall with each case they settle. The long political story is there in the appointments book.
 
@@ -40,7 +42,7 @@ Nine remote observatories join a common clock network. Each brings a specialized
 
 ### When to choose The Winter Circuit
 
-I’d pick the theaters for a comedy about taking turns. Imagine an orchestra waiting for its own conductor, lent out to save a rival’s opening. Keep the court if you want recalling that same person to feel like a declaration of independence.
+I’d pick the theaters for a comedy about taking turns. Imagine an orchestra waiting for its own conductor, lent out to save a rival’s opening. An assize date gives the court the same visible deadline. Keep the court for the moment when recalling a judge starts to feel like a declaration of independence.
 
 ## Portrait study · A hearing that slips
 
@@ -54,7 +56,7 @@ Cairn’s water case misses review while Ferry End’s toll judge sits idle. Fou
 
 ### Where the eye should land
 
-Start on the next review. Give its date and the names likely to miss it more space than the balance. A player returning after dinner should remember “Cairn is still waiting” before trying to remember the rules for water cases.
+Open the assize calendar at the next review. Mark each city’s recurring filing day separately from the review that checks its docket. Label the senior justices with the federal seal and their numerals. City judges carry their home seal. Give its date and the names likely to miss it more space than the balance. A player returning after dinner should remember “Cairn is still waiting” before trying to remember the rules for water cases.
 
 ### A single connected selection
 
@@ -68,7 +70,7 @@ Put “Return judge” beside the city’s own clear docket. Before signing, sho
 
 ### The first reversal
 
-In period 1, admit Ferry End. The judge from Bell Quay hears its toll case. In period 2 admit Eastgate. By review, Bell Quay has a claim on the generalist, so Cairn is left out. The player’s first successful rescue has a history. Let the player read that history in Cairn’s file, where the harm is felt.
+In period 1, admit Ferry End. The judge from Bell Quay hears its toll case. In period 2 admit Eastgate. By review, Bell Quay’s older case takes Senior Justice II, so Cairn is left out. The player’s first successful rescue has a history. Let the player read that history in Cairn’s file, where the harm is felt.
 
 ### The map can mislead
 
