@@ -86,7 +86,9 @@ In the final account, let the player open the record of the judge who acted most
 
 Open [the four bench decisions](playtest.html). At 360 CSS pixels the full roll uses seven numbered cards above six, with a second line for specialty. Highlight today’s draw and give each card an inspection target at least 44 pixels wide. Reading order runs left to right across the first row, then the second. Ask who sits fifth and thirteenth, and whether either sits today. Record missed taps, time, zoom and any mistaken row break. Check with enlarged text and a screen reader on a real phone.
 
-Keep Pressure as the starting policy. Tap a city to preview Protect and the displaced hearing at the next assize. Put Age in the priority sheet. A free policy change deserves the player’s attention when the review actually changes. The inspection line should name the judge, the case it takes and the case it leaves.
+On a 360 px screen, show seven cards in the first row and six in the second for a full roll. Keep reading order left to right and number each slot. A tap opens the judge’s next case. The offline trial records minimum button dimensions and overflow alongside the prediction. Check taps on W1 and W2 at larger text sizes on a physical phone.
+
+Keep Pressure as the starting policy. Tap a city to preview Protect and the displaced hearing at the next assize. Keep Age in replay details. Every generated board has a verified win without it. A free policy change deserves the player’s attention when the review actually changes. The inspection line should name the judge, the case it takes and the case it leaves.
 
 > Show an idle toll judge beside a missed water case. Can the player explain the miss and locate the next eligible judge without opening the guide?
 

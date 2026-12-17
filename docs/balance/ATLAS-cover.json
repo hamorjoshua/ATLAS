@@ -1,0 +1,46 @@
+{
+  "game": "ATLAS",
+  "rules": 2,
+  "targets": {
+    "lesson": 132,
+    "standard": 168,
+    "distinction": 185
+  },
+  "attempted": 116640,
+  "verified": 116640,
+  "routes": 53090,
+  "withAge": 0,
+  "parts": [
+    {
+      "filename": "ATLAS-lines-123.json",
+      "verified": 19440,
+      "routes": 9935
+    },
+    {
+      "filename": "ATLAS-lines-132.json",
+      "verified": 19440,
+      "routes": 8244
+    },
+    {
+      "filename": "ATLAS-lines-213.json",
+      "verified": 19440,
+      "routes": 7809
+    },
+    {
+      "filename": "ATLAS-lines-231.json",
+      "verified": 19440,
+      "routes": 8879
+    },
+    {
+      "filename": "ATLAS-lines-312.json",
+      "verified": 19440,
+      "routes": 7627
+    },
+    {
+      "filename": "ATLAS-lines-321.json",
+      "verified": 19440,
+      "routes": 10596
+    }
+  ],
+  "sha256": "5a4a141fe91ae38b4f3e2c94537cdb0b6d3d925bc2a92b11890cc5ac2e9dd70a"
+}
