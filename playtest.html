@@ -16,14 +16,17 @@ header{
   background:linear-gradient(120deg,#471529,#80223a);border-bottom:3px double #f6ca89;
 }
 header h1{color:#fff6df}
-header h1:before{content:"ATLAS · Blind forecast";display:block;color:#f6ca89;font:700 11px/1.6 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.edition svg{display:block;width:21px;height:21px}
+.edition{display:flex;align-items:center;gap:5px;margin-bottom:2px;color:#f6ca89;font:700 11px/1.6 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 #counter{color:#ffdfa5;border:1px solid #ddae78;padding:4px 8px}
 small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;color:var(--accent);font-weight:700;line-height:1.12}
 h1{font-size:clamp(26px,7vw,36px);letter-spacing:-.04em}h2{font-size:27px;margin:3px 0 12px;letter-spacing:-.025em}h3{font-size:22px}
 p{margin:9px 0}.muted{font-size:14px;color:var(--dim)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--accent)}
-summary:before{content:'＋';margin-right:6px}details[open] summary:before{content:'−'}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;margin:0 6px 3px auto;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}
 details{margin-bottom:14px;border-bottom:1px solid var(--edge)}
 details p{margin:0 0 12px;font-size:15px}
 button{cursor:pointer;min-height:44px;min-width:44px;padding:9px 10px;background:linear-gradient(#fffaf1,#f8ecd9);box-shadow:0 2px #b79676;color:var(--ink);font:inherit;border:1px solid var(--edge);border-radius:2px;touch-action:manipulation}
@@ -32,7 +35,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #1266b2;outline-off
 button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px)}
 .mainAction{width:100%;color:white;background:linear-gradient(#a62c4e,#7c1d36);border:1px solid #501328;box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px #ffebaf77,0 2px #501328;font-weight:650;margin:12px 0 5px}
 .choices,.review{display:grid;gap:7px}.choices button{display:flex;align-items:center;text-align:left;gap:12px;min-height:48px}
-.choices b{color:var(--accent);font:700 16px Georgia,serif;padding-right:10px;border-right:1px solid var(--edge)}
+.choices b{color:var(--accent);font:700 16px Georgia,serif;width:24px;line-height:24px;text-align:center;border-radius:4px;background:#fffaf1;border:1px solid var(--edge);flex:none}
+.choices [aria-pressed=true] b{color:#fff9e7;background:var(--accent);border-color:var(--accent)}
 .choices [aria-pressed=true]{box-shadow:inset 6px 0 var(--accent),0 2px #b79676}
 .stars [aria-pressed=true]{background:var(--accent);color:white}
 .choices{margin:10px 0 12px}.stars{width:100%;margin:6px 0;gap:8px}.stars button{flex:1;padding:7px}
@@ -71,7 +75,13 @@ button:disabled{opacity:.5;cursor:default}button:active{transform:translateY(1px
 </style>
 </head>
 <body class="ATLAS"><main>
-<header><h1>The Common Bench</h1><small id="counter">01 / 04</small></header>
+<header><h1><span class="edition"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M4 3h24v14q0 8-12 13Q4 25 4 17Z" fill="#7e2039" stroke="#f1ba77" stroke-width="1.7"/>
+  <path d="M16 6v16m-4 1h8M7 11l9-2 9 2" stroke="#ffdf9c" stroke-width="2"/>
+  <circle cx="16" cy="9" r="2.2" fill="#fff1c4"/>
+  <path d="m6 17 3-6 3 6m8 0 3-6 3 6" stroke="#ffeebc" stroke-width="1.4"/>
+  <path d="M5 17h8q-4 7-8 0m14 0h8q-4 7-8 0" fill="#ffe4a3"/>
+</svg></span>ATLAS · Blind forecast</span>The Common Bench</h1><small id="counter">01 / 04</small></header>
 <details open id="guide"><summary>How the decision works</summary><p id="brief"></p></details>
 <section id="read" tabindex="-1"></section>
 <p id="last">Four predictions. Answers appear together at the end. No network or account required.</p>

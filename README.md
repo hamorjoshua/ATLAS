@@ -1,12 +1,12 @@
 # ATLAS · The Common Bench
 
-Serve the checkout with `python3 -m http.server 3000` and open [the portrait campaign](http://localhost:3000/). Play the 36-period seed-zero Lesson or use the Lesson menu to start at period 16 or 21. A draft changes only the preview until you sign. Undo revisits the previous sitting. Reloading starts a new game.
+Serve the checkout with `python3 -m http.server 3000` and open [the portrait campaign](http://localhost:3000/). Play the 36-period seed-zero Lesson or use the Lesson menu to start at period 16 or 21. Tap a neighbouring city to invite it. The clockwise roll starts at the crown. Tap or drag a waiting judge to bring them forward. Seal the sitting to advance. Undo revisits the previous sitting. Reloading starts a new game.
 
 Open [the offline trial](playtest.html) directly. Answer four blind forecasts, then compare the return decisions under two treasury requirements. This is a short study of the roll.
 
 **Save responses** downloads a local JSON file. Run `npm run results -- path/to/file.json` to score it. Run `npm run cards` to rebuild the trial and paper materials.
 
-[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Period 16 with Ivel joining the bench
+[Title screen](docs/title-screen.jpg) · [Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Period 16 with Ivel joining the bench
 
 ## Rules and checks
 
