@@ -11,42 +11,39 @@
 <body>
 <main>
   <header>
-    <div class="edition">
-      <span>ATLAS</span>
-      <button id="settings" aria-haspopup="dialog">Lesson</button>
-    </div>
-    <h1>The Common<br>Bench</h1>
+    <button id="cover" aria-label="Title screen"><img alt="" src="assize.svg">The Common Bench</button>
+    <button id="settings" aria-haspopup="dialog">Lesson</button>
   </header>
   <div class="play">
     <div class="board">
       <div class="line" id="stakes" tabindex="-1"></div>
       <div class="stats" id="score"></div>
-      <section class="roll-paper" aria-label="Circuit docket">
-        <div class="line caption"><span id="title"></span><span>File → Judge</span></div>
+      <section id="estate" aria-label="County and clockwise roll">
         <div id="cities"></div>
+        <div id="rail" role="group" aria-label="Judges clockwise from the crown"></div>
+      </section>
+      <div id="outposts">
         <div id="offices"></div>
-      </section>
-      <section id="bench">
-        <div class="line"><h2>The roll</h2><span id="draws"></span></div>
-        <div id="rail" role="group" aria-label="Judges in draw order"></div>
-      </section>
+        <button id="local">Local bench</button>
+      </div>
     </div>
     <div class="desk">
-      <p class="counter" id="wait"></p>
+      <section id="bench" aria-label="Sittings through review"></section>
       <section id="folio">
         <div class="line"><h2 id="site"></h2><span id="status"></span></div>
         <div id="options"></div>
-        <label>Free priority <select id="priority"></select></label>
-        <div id="forecast" class="stats" aria-live="polite"></div>
+        <div id="priority" role="group" aria-label="Free hearing priority"></div>
+        <div id="forecast" aria-live="polite"></div>
         <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
+        <details data-wide><summary>Clerk’s forecast</summary><div id="wait"></div><div id="files"></div><p id="surges"></p></details>
       </section>
       <section id="finish" hidden><h2 id="verdict"></h2><p id="result"></p><button id="reopen">Undo last sitting</button></section>
       <details><summary>How the circuit works</summary>
         <p>Reach 132 credit with eight cities, five under direct rule, and trust above zero by period 36. Each review pays two credit and one fund per clear direct city, or one credit per clear local city.</p>
         <p>Tap a district or office to draft an order. An adjacent city costs three funds to join. Each office costs five and adds a draw. Delegation costs one, sends the judge home and locks recall for three periods. Recall costs two plus autonomy, which grows by one per local hearing up to three.</p>
-        <p>Tap a waiting judge to bring them to the front for one fund. The ribbon marks today’s draw. Judges hear one matching case and move to the back. Senior justices hear any case.</p>
+        <p>Tap a waiting judge to bring them to the front for one fund. The roll travels clockwise from the crown. Gold frames sit today. Drag a waiting judge to the crown or a city to the local bench. Tap a city and Delegate for the same effect. Judges hear one matching case and move to the back. Senior justices hear any case.</p>
         <p>Pressure serves the largest backlog first. Age chooses the oldest case. Protect a site to serve it first whenever possible. Each site with two or more cases left costs one trust. Losing all trust ends the campaign.</p>
-        <p>Draft figures assume you wait with Pressure after today until the next review.</p>
+        <p>Protect prioritizes the selected site. Tap Protect again to choose a different direct site without replacing your order. The small grey letters and pale paper counts show the unchanged roll and review backlogs. Red dates warn of extra filings. Draft figures assume you wait with Pressure after today until the next review.</p>
       </details>
       <a href="playtest.html">Blind forecast trial →</a>
     </div>
@@ -59,5 +56,12 @@
     <button data-start="20">Period 21 · Recall and review</button>
   </dialog>
 </main>
+<dialog id="intro" aria-labelledby="bookTitle">
+  <div class="painting"><span>ATLAS</span><h1 id="bookTitle">The Common Bench</h1></div>
+  <p>Plan the next sitting. Keep trust alive and reach eight cities, five direct and 132 credit by the final review.</p>
+  <p class="tip">Tap a neighbour to join it, or bring a waiting judge to the crown. Seal the sitting to rotate the roll.</p>
+  <button class="primary" autofocus>Call the bench</button>
+</dialog>
+<button id="skip" hidden>Skip animation</button>
 </body>
 </html>
