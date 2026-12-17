@@ -1,5 +1,20 @@
 # ATLAS · When is a judge worth giving up?
 
+## The period 21 return
+
+Keep H, spend from the five funds available in period 21, then wait through period 27. The trial uses the same Pressure priority in every branch. Credit through 27 includes the reviews at 21, 24 and 27. Remaining funds include review income.
+
+| Order | Upfront cost | Credit today | Credit through 27 | Funds left |
+|---|---:|---:|---:|---:|
+| Wait | 0 | 15 | 45 | 23 |
+| Resume F | 4 | 14 | 42 | 19 |
+| Resume G | 3 | 14 | 46 | 22 |
+| Resume I | 4 | 16 | 48 | 22 |
+
+I has no case today, so it earns central credit immediately. F and G need their local hearing. With a requirement to retain 22 funds, I earns the most credit. With 23 required, only waiting qualifies. The two reserve requirements apply to this exercise alone.
+
+Run the [trial](../playtest.html) after the four blind questions. Record both choices before revealing the explanation. A correct first answer alone could reflect taking the highest score without checking funds. Report the number of attempts separately from the blind responses. Physical phone and screen reader trials remain open.
+
 **The target did more work than the reshuffle.** On 480 evaluation boards, the old script won 438 at the lesson threshold with fixed specialties and 423 with mixed specialties. At 168 credit it won zero under both arrangements. With mixed specialists, 428 of those losses were legal and 52 runs broke. Keep the specialty deal because it changes who can hear a case. Give the higher threshold most of the credit for retiring this particular recipe.
 
 ## Is period 17 still the answer?

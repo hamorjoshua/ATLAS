@@ -90,3 +90,19 @@ test('the lesson misses Standard and each frontier has two of each specialty',()
     assert.equal([...b.types.slice(3,9)].sort().join(''),'XXYYZZ');
   }
 });
+
+test('the treasury condition changes the best return over the next three reviews',()=>{
+  const html=readFileSync(new URL('../../playtest.html',import.meta.url),'utf8');
+  const pack=JSON.parse(html.match(/<script id="pack" type="application\/json">([\s\S]+?)<\/script>/)[1]);
+  const {options,prompts}=pack.cases.find(c=>c.id==='recall').followUp;
+  const prefix=g.lesson.slice(0,20);
+  const start=play(prefix);
+  const expected=['-','+F','+G','+I'].map(order=>{
+    const line=[...prefix,order];
+    const last=play([...line,...Array(6).fill('-')]);
+    return [play(line).credit-start.credit,last.credit-start.credit,last.funds];
+  });
+  assert.deepEqual(expected,[[15,45,23],[14,42,19],[14,46,22],[16,48,22]]);
+  assert.deepEqual(options.map(row=>[row.today,row.credit,row.funds]),expected);
+  assert.deepEqual(prompts.map(item=>options[item.key].name),['Resume I','Wait']);
+});
