@@ -52,7 +52,7 @@ The same two cases are waiting. You protect Cairn (C), so the first eligible jud
 
 ## 3 · A full bench
 
-*Period 17 · Four draws*
+*Period 17 · Both offices open*
 
 In draw order, with 4 sitting today
 
@@ -70,7 +70,7 @@ In draw order, with 4 sitting today
 12. G · Land
 13. W1 · Any
 
-Both offices are open. Read the numbered roll across each row. You can tap a card to inspect it.
+W1 and W2 are the senior justices.
 
 **Which senior justice sits first, and does that justice sit today?**
 

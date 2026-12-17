@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
 const z=g.scenario(0);
@@ -15,6 +20,16 @@ function play(plan,scenario=z) {
 
 test('all reference solutions replay as wins',()=>{
   for (const plan of g.references) assert(replay(plan,z).win);
+});
+test('the offline trial and paper cards match the verified lesson and return choices',t=>{
+  const cwd=mkdtempSync(join(tmpdir(),'atlas-cards-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const generator=fileURLToPath(new URL('./cards.mjs',import.meta.url));
+  execFileSync(process.execPath,[generator],{cwd});
+  for(const file of ['playtest.html','FORECAST.md','KEY.csv']){
+    const published=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    assert.equal(readFileSync(join(cwd,file),'utf8'),published,'Regenerate '+file+' with npm run cards');
+  }
 });
 test('distinct layouts and deterministic step without input mutation',()=>{
   const layouts=new Set();
