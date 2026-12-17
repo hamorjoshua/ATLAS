@@ -55,7 +55,7 @@ function rail(preview){
 function folio(s,preview,wait,legal){
   const id=ids[site],mode=s.mode[site];
   const button=(m,label)=>legal.includes(m)?
-    `<button data-order="${m}" aria-pressed="${command===m}">${label}</button>`:'';
+    `<button data-order="${m}" class="${m===id?'admit':m===id.toLowerCase()?'delegate':''}" aria-pressed="${command===m}">${label}</button>`:'';
   el('site').textContent=names[site]??'Senior Justice '+id.slice(1);
   const available=mode===2&&s.period+1<s.recall[site]?'Recall from '+s.recall[site]:
     site>10?'All cases':mode===2?'Local · autonomy '+s.autonomy[site]:

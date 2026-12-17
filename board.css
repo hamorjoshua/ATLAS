@@ -100,14 +100,20 @@ header {
   text-shadow:0 1px 4px #080706b3;
 }
 .edition { display:flex; align-items:center; gap:10px; color:var(--gold); margin:0 0 -3px }
-.edition span { letter-spacing:.18em; font-weight:700; font-size:12px }
-.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; vertical-align:middle; margin-left:9px }
+.edition span { display:flex; align-items:center; gap:6px; letter-spacing:.18em; font-weight:700; font-size:12px }
+.edition span:before { content:''; width:23px; height:23px; background:url(assize.svg) center/contain no-repeat; filter:drop-shadow(0 1px 1px #0008) }
+.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; margin-left:3px }
+.edition button:before {
+  content:''; position:absolute; inset:9px 0; border-radius:4px;
+  background:#100e1854; box-shadow:inset 0 0 0 1px #ffe4ab38; z-index:-1;
+}
 .edition button {
+  position:relative; isolation:isolate;
   display:flex; align-items:center; gap:7px;
   color:#fff7e4; background:none; border:none; box-shadow:none; text-shadow:inherit;
-  font:600 14px var(--text); padding:0 3px;
+  font:600 14px var(--text); padding:0 6px;
 }
-.edition button:after { content:''; width:6px; height:6px; transform:rotate(45deg); border:solid var(--gold); border-width:0 2px 2px 0; margin-bottom:3px }
+.edition button:after { content:''; width:15px; height:15px; background:var(--gold); -webkit-mask:url(controls.svg) left center/auto 100% no-repeat; mask:url(controls.svg) left center/auto 100% no-repeat }
 h1 { font-size:clamp(27px,7.9vw,44px); line-height:.94; letter-spacing:-.025em }
 .board > .line:first-child {
   padding:7px 0 5px;
@@ -135,8 +141,12 @@ details { border-top:1px solid var(--edge); margin-top:9px }
 details+details { margin-top:0 }
 summary { display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; font-weight:600 }
 summary::-webkit-details-marker { display:none }
-summary:after { content:'+'; font:20px var(--text); color:var(--accent) }
-details[open] summary:after { content:'−' }
+summary:after {
+  content:''; flex:none; width:18px; height:18px; background:var(--accent);
+  -webkit-mask:url(controls.svg) left center/auto 100% no-repeat;
+  mask:url(controls.svg) left center/auto 100% no-repeat;
+}
+details[open] summary:after { transform:rotate(180deg) }
 dialog {
   background:var(--grain),var(--paper); color:var(--ink);
   width:min(92vw,430px); max-height:90dvh; overflow:auto;
@@ -177,7 +187,7 @@ dialog .line { margin-bottom:10px }
 :root { --laid:repeating-linear-gradient(0deg,#82511909 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#64321a09 0 1px,transparent 1px 29px) }
 main { background:var(--grain),var(--laid),var(--paper) }
 #score { display:flex; padding:4px 0 5px; justify-content:space-between }
-#score div { flex:auto; display:flex; justify-content:center; align-items:baseline; gap:5px; font-weight:600 }
+#score div { flex:auto; white-space:nowrap; display:flex; justify-content:center; align-items:baseline; gap:3px; font-weight:600 }
 #score b { font-size:19px }
 .roll-paper { background:var(--grain),#dec79d; padding:0 5px 6px; border:1px solid #9a7852; border-radius:3px;
   box-shadow:inset 0 0 0 2px #f9e6bf99,0 2px 0 #936b48,0 4px 5px #45192025 }
@@ -196,21 +206,34 @@ main { background:var(--grain),var(--laid),var(--paper) }
 .roll-paper button:disabled { opacity:1 }
 .roll-paper [aria-pressed=true] { background:var(--grain),#fff1e9; color:var(--ink); border-color:#96304a; box-shadow:0 0 0 1px #96304a,0 2px 1px #68283d }
 .roll-paper [aria-pressed=true]:before {
-  content:''; position:absolute; width:8px; height:23px; top:-3px; right:4px;
+  content:''; position:absolute; width:9px; height:24px; top:-3px; right:4px;
   background:linear-gradient(90deg,#91233f,#e47983 38%,#ae3050 85%,#791935);
   clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);
 }
 .roll-paper strong { display:block; font:700 16px/1.14 var(--display) }
 .roll-paper [aria-pressed=true] strong { padding-right:8px }
-.roll-paper i { color:var(--accent); font:700 12px var(--text) }
+.roll-paper i {
+  display:inline-block; vertical-align:.08em; min-width:14px;
+  font:700 11px/14px var(--text); color:var(--accent);
+  background:#fff7; border:1px solid #96664480; border-radius:3px;
+}
+.roll-paper [aria-pressed=true] i { color:#fff6e0; background:var(--accent); border-color:transparent }
 .roll-paper small,.skill { display:block; font-size:13px; line-height:1.12 }
 .roll-paper .risk small { color:#a7202c; font-weight:700 }
 .skill { font-weight:600; color:#53602c }
 .Toll { color:#874120 }
 .Water { color:#265574 }
-.skill:before { content:''; display:inline-block; vertical-align:middle; width:23px; height:16px; margin-right:3px; background:url(emblems.svg) left center/69px 16px }
-.Toll:before { background-position:center }
-.Water:before { background-position:right }
+/* District marks and resources share the six cells in emblems.svg. */
+.skill:before,#score div:before {
+  content:''; display:inline-block; flex:none; width:19.2px; height:16px;
+  background:url(emblems.svg) left center/600% 100% no-repeat;
+}
+.skill:before { vertical-align:middle; margin:0 3px 0 0 }
+.Toll:before { background-position:20% center }
+.Water:before { background-position:40% center }
+#score div:before { align-self:center; background-position:60% center }
+#score div:nth-child(2):before { background-position:80% center }
+#score div:nth-child(3):before { background-position:100% center }
 #offices small,#offices .skill { display:inline-block; margin-inline:3px }
 
 /* Bench rail */
@@ -249,7 +272,7 @@ main { background:var(--grain),var(--laid),var(--paper) }
 }
 #status { font-size:14px; color:var(--accent); font-weight:600 }
 #options { display:flex; gap:6px; margin:6px 0; flex-wrap:wrap }
-#options button { flex:1; padding:3px; font:700 17px/1.05 var(--display) }
+#options button { flex:1 1 auto; padding:3px; font:700 17px/1.05 var(--display) }
 #folio label { display:flex; align-items:center; gap:12px; margin:6px 0; font-weight:600 }
 select { flex:1; min-width:0; font-weight:600 }
 #forecast { border-block:1px solid var(--edge); padding-block:3px }
@@ -260,12 +283,16 @@ dialog [data-start] { width:100%; margin-bottom:8px }
 @media(max-width:359px) {
   .roll-paper strong { font-size:14px }
   .roll-paper small,.skill,#score div { font-size:12px }
-  #score b { font-size:17px }
+  #score b { font-size:16px }
+  #score div { gap:2px }
+  #score div:before { width:15.6px; height:13px }
   #rail button { flex-basis:54px }
 }
 @media(min-width:820px) {
   #score { padding-block:9px }
   #score b { font-size:23px }
+  #score div { gap:5px }
+  #score div:before { width:24px; height:20px }
   .roll-paper button { padding-block:7px }
   .roll-paper strong { font-size:19px }
   .caption,#bench .line { padding-block:6px }
@@ -273,4 +300,37 @@ dialog [data-start] { width:100%; margin-bottom:8px }
   #options,#folio label,#forecast { margin-block:13px }
   #forecast { padding-block:12px }
   #rail b { font-size:27px }
+}
+
+/* Each column of controls.svg holds a 24-unit symbol. The ink follows the control state. */
+#undo::before,
+#sign::before,
+[data-order="-"]::before,
+#options .admit::before,
+[data-protect]::before,
+[data-order^="@"]::before,
+#options .delegate::before,
+[data-order^="+"]::before,
+a[href="playtest.html"]::before {
+  content:''; display:inline-block; vertical-align:middle;
+  width:var(--size,18px); height:var(--size,18px); margin:-.16em 5px 0 0;
+  background:currentColor;
+  --offset:calc(var(--size,18px) * var(--column) * -1);
+  -webkit-mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+  mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+}
+#undo::before { --column:1; --size:16px } /* undo */
+#sign::before { --column:2; --size:21px } /* quill */
+[data-order="-"]::before { --column:3; --size:16px } /* wait */
+#options .admit::before { --column:4; --size:17px } /* join */
+[data-protect]::before { --column:5; --size:16px } /* protect */
+[data-order^="@"]::before { --column:6; --size:16px } /* first */
+#options .delegate::before { --column:7; --size:16px } /* delegate */
+[data-order^="+"]::before { --column:8; --size:16px } /* recall */
+a[href="playtest.html"]::before { --column:9; --size:17px } /* book */
+
+#options:has(> :nth-child(4)) { display:grid; grid-template-columns:1fr 1fr }
+@media(max-width:359px) {
+  #options button { font-size:15px }
+  #options button::before { margin-right:3px }
 }

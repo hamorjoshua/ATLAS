@@ -16,6 +16,7 @@ export function publish(pack) {
   }
   const page=readFileSync(new URL('./field.html',import.meta.url),'utf8')
     .replaceAll('%%GAME%%',game).replaceAll('%%TITLE%%',title)
+    .replace('%%CREST%%',readFileSync(new URL('../../assize.svg',import.meta.url),'utf8').trim())
     .replace('%%DATA%%',JSON.stringify(pack).replaceAll('<','\\u003c'));
   writeFileSync('playtest.html',page);
   writeFileSync('KEY.csv',csv.join('\n')+'\n');
