@@ -27,6 +27,13 @@ function reset(){
   render();
 }
 
+function papers(count,ghost=false){
+  const n=Math.min(count,4);
+  const label=count+' open'+(ghost?' if waiting at review':'');
+  return `<i class="papers ${ghost?'faint':''}" title="${label}" role="img" aria-label="${label}">
+    ${Array.from({length:n},(_,i)=>`<i style="--layer:${i}"></i>`).join('')}
+    ${count>4?'4+':''}</i>`;
+}
 function tile(i,s,preview,legal,wait){
   const id=ids[i],next=preview?.next??s,mode=next.mode[i],count=next.load[i].length;
   const ghost=wait?.review.load[i].length;
@@ -35,41 +42,79 @@ function tile(i,s,preview,legal,wait){
     !mode?(legal.includes(id)?'+ '+(i<9?3:5):'Closed'):count?count+' open':heard?'← '+ids[heard.judge]:'Clear';
   return `<button data-site="${i}" ${preview?'':'disabled'}
     class="${mode===1?'held':mode?(next.recall[i]>next.period+1?'local locked':'local'):legal.includes(id)?'available':'closed'} ${count>=2?'risk':''}"
-    aria-label="${id}, ${names[i]}, ${skill(i)}, ${caption}" aria-pressed="${i===site}">
-    <b class="skill ${skill(i)}">${id}</b>
-    ${i<9?`<span>${names[i]}</span>`:'Office'}
-    <small>${count&&mode===1?`<em class="stack" style="--n:${Math.min(4,count)}">${count}</em>`:caption}
-      ${ghost?`<em class="ghost">${ghost}</em>`:''}</small></button>`;
+    aria-label="${id}, ${names[i]}, ${skill(i)}, ${caption}${ghost!==undefined&&wait.review.mode[i]?', '+ghost+' open if waiting at review':''}" aria-pressed="${i===site}">
+    <b class="skill ${skill(i)}"><span>${id}</span></b>
+    ${i<9?`<span class="cityName">${names[i]}</span>`:'Office'}
+    ${mode?papers(count):''}${ghost!==undefined&&wait.review.mode[i]?papers(ghost,true):''}
+    ${mode===2||!mode&&legal.includes(id)?`<small>${caption}</small>`:''}
+  </button>`;
 }
 
+let sittings=[],showing=0;
+function drawRoutes(index){
+  showing=index;
+  const turn=sittings[index],map=el('paths'),frame=map.getBoundingClientRect();
+  if(!turn||!frame.width)return;
+  const center=node=>{
+    const box=node.getBoundingClientRect();
+    return [box.left-frame.left+box.width/2,box.top-frame.top+box.height/2];
+  };
+  const path=turn.hearings.map(({judge,site,local})=>{
+    if(local)return '';
+    const from=document.querySelector('[data-judge="'+judge+'"]');
+    const to=document.querySelector('[data-site="'+site+'"]');
+    const [x,y]=center(from),[u,v]=center(to);
+    const length=Math.hypot(u-x,v-y),r=Math.min(length*.45,to.offsetWidth*.33);
+    const d=`M${x} ${y} L${u-(u-x)*r/length} ${v-(v-y)*r/length}`;
+    return `<path d="${d}" stroke="#ffedb6" stroke-width="5"/><path d="${d}" stroke="#772338" stroke-width="2.5" marker-end="url(#arrow)"/>`;
+  }).join('');
+  map.innerHTML=`<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+    <path d="M0 0 5 2.5 0 5Z" fill="#772338" stroke="#ffedb6" stroke-width=".45"/></marker></defs>${path}`;
+  el('bench').querySelectorAll('button').forEach((node,i)=>node.setAttribute('aria-pressed',i===index));
+  document.querySelectorAll('[data-judge]').forEach(node=>node.classList.toggle('sits',
+    turn.roll.slice(0,turn.draws).includes(+node.dataset.judge)));
+}
+new ResizeObserver(()=>drawRoutes(showing)).observe(el('estate'));
+el('bench').onclick=e=>{
+  const button=e.target.closest('[data-sitting]');
+  if(button)drawRoutes(+button.dataset.sitting);
+};
 function rail(preview,wait){
   const {roll,draws}=preview;
-  const sittings=[preview];
+  sittings=[preview];
   let next=preview.next;
   while(!next.lost&&next.period%3){
     const turn=sitting(next,'-',board);
     sittings.push(turn);next=turn.next;
   }
+  const unchanged=wait.roll;
+  el('echo').innerHTML=unchanged.map((j,n)=>{
+    const theta=2*Math.PI*(n-(wait.draws-1)/2)/unchanged.length;
+    const face=j>10?j-8:'XYZ'.indexOf(board.types[j]);
+    return `<span class="old" style="left:${50+32*Math.sin(theta)}%;top:${50-32*Math.cos(theta)}%" title="Wait · ${ids[j]}">
+      <i class="face f${face}"></i>${ids[j]}</span>`;
+  }).join('');
+  el('echo').hidden=order()==='-';
   el('rail').innerHTML=roll.map((j,n)=>{
     const theta=2*Math.PI*(n-(draws-1)/2)/roll.length;
     const face=j>10?j-8:'XYZ'.indexOf(board.types[j]);
     const heard=preview.hearings.find(h=>!h.local&&h.judge===j);
-    const old=wait.roll[n];
     const label=`Seat ${n+1}, ${ids[j]}, ${skill(j)}, ${n>=draws?'waiting':heard?'hears '+names[heard.site]:'idle'}`;
     return `<button class="${n<draws?'sits':''} ${n===0?'front':''}" data-judge="${j}"
       style="left:${50+42*Math.sin(theta)}%;top:${50-42*Math.cos(theta)}%"
       title="${label}" aria-label="${label}" aria-pressed="${command==='@'+ids[j]}">
-      <i class="face f${face}"></i><b>${ids[j]} <small>${skill(j)}</small></b>
-      ${old!==undefined&&old!==j?`<i class="old">${ids[old]}</i>`:''}</button>`;
+      <i class="face f${face}"></i><b>${ids[j]} <small>${skill(j)}</small></b></button>`;
   }).join('');
   el('bench').innerHTML=sittings.map(({next,roll,draws,hearings},n)=>{
     const t=next.period, surge=[14,20,26,29,32,35].includes(t);
-    return `<div><b class="${surge?'surge':''}">${t} · ${t%3===0?'Review':n?'Next':'Today'}</b>
-      <span>${roll.slice(0,draws).map(j=>{
-        const h=hearings.find(x=>!x.local&&x.judge===j);
-        return `<span>${ids[j]}→${h?ids[h.site]:'–'}</span>`;
-      }).join(' ')}</span></div>`;
+    const list=roll.slice(0,draws).map(j=>{
+      const h=hearings.find(x=>!x.local&&x.judge===j);
+      return ids[j]+' → '+(h?ids[h.site]:'idle');
+    }).join(', ');
+    return `<button data-sitting="${n}" class="${surge?'surge':''}" title="${list}" aria-label="Period ${t}, ${list}">
+      ${n===0?'Today':t%3?'Next':'Review'} ${t}</button>`;
   }).join('');
+  drawRoutes(0);
 }
 function folio(s,preview,wait,legal){
   const id=ids[site],mode=s.mode[site];
@@ -93,8 +138,8 @@ function folio(s,preview,wait,legal){
     const row=board.pressureRows[t===29||t===35?1:0];
     return t+' ('+ids.slice(3*row,3*row+3).join('')+')';
   }).join(' · '):'No further surges.';
-  el('forecast').innerHTML=`<b>${r.lost?'Trust exhausted':'Review '+r.period}</b> · ${r.credit} credit · ${r.funds} funds · ${r.trust} trust`;
-  el('wait').textContent=`Wait to period ${wait.period} · ${wait.credit} credit · ${wait.funds} funds · ${wait.trust} trust`;
+  el('forecast').innerHTML=`<b>${r.lost?'Trust exhausted':'Review '+r.period}</b> · ${r.credit} credit (wait ${wait.credit})`;
+  el('wait').textContent=`Draft · ${r.funds} funds · ${r.trust} trust. Wait to period ${wait.period} · ${wait.credit} credit · ${wait.funds} funds · ${wait.trust} trust`;
   el('files').innerHTML=names.map((name,i)=>{
     const h=preview.hearings.filter(h=>h.site===i).map(h=>`File ${h.filed} → ${h.local?'home':ids[h.judge]}`);
     const cases=preview.next.load[i];
@@ -102,7 +147,8 @@ function folio(s,preview,wait,legal){
     return h.length?`<p><b>${name}</b> · ${h.join(' · ')}</p>`:'';
   }).join('');
   el('sign').disabled=picking;
-  el('sign').textContent=preview.next.lost?'Seal · lose trust':'Seal sitting '+(s.period+1);
+  const label=command==='-'?'Wait':el('options').querySelector('[aria-pressed=true]')?.textContent;
+  el('sign').textContent=preview.next.lost?'Seal · lose trust':`Seal · ${label??command}`;
 }
 function render(){
   const s=history.at(-1), t=s.period+1, done=s.lost||t>horizon;
@@ -117,11 +163,12 @@ function render(){
   const preview=done?null:sitting(s,order(),board);
   const wait=done?null:sitting(s,'-',board);
   el('local').hidden=done;
-  el('rail').hidden=done;
+  el('rail').hidden=el('echo').hidden=done;
   const tiles=names.map((_,i)=>tile(i,s,preview,legal,wait));
   el('cities').innerHTML=tiles.slice(0,9).join('');
   el('offices').innerHTML=tiles.slice(9).join('');
   if(done){
+    sittings=[];el('paths').replaceChildren();
     el('verdict').textContent=s.lost?'Trust exhausted':result.win?'Lesson won':'Lesson missed';
     el('result').textContent=`${result.held}/8 cities · ${result.central}/5 direct · ${s.credit}/132 credit`;
     return;
@@ -185,18 +232,81 @@ el('local').onclick=()=>{
 el('sign').onclick=()=>{
   const turn=sitting(history.at(-1),order(),board);
   const judges=Array.from(el('rail').children);
-  play((fly,animate)=>{
+  play(el('estate'),({fly,animate,at})=>{
+    drawRoutes(0);
+    const {next,hearings}=turn,t=next.period;
+    const location=i=>document.querySelector('[data-site="'+i+'"]');
+    const surge=[14,20,26,32].includes(t)?board.pressureRows[0]:[29,35].includes(t)?board.pressureRows[1]:-1;
+    const remaining=next.load.map((row,i)=>row.length+hearings.filter(h=>h.site===i).length);
+    const update=i=>{
+      const stack=location(i).querySelector('.papers');
+      if(stack)stack.outerHTML=papers(remaining[i]);
+    };
+    // The signed load excludes hearings. Rebuild the pile before the surge lands.
+    if(surge!==-1)next.mode.forEach((mode,i)=>{
+      if(!mode||Math.floor(i/3)!==surge)return;
+      remaining[i]--;
+      fly(el('stakes'),location(i),'<i class="paper"></i>',0,225);
+      at(210,()=>{remaining[i]++;update(i)});
+    });
+    remaining.forEach((_,i)=>update(i));
+    judges.forEach(j=>{j.dataset.left=j.style.left;j.dataset.top=j.style.top});
     for(const [i,j] of judges.entries()){
       const card=+j.dataset.judge;
-      const hearing=turn.hearings.find(h=>!h.local&&h.judge===card);
-      const place=hearing?document.querySelector('[data-site="'+hearing.site+'"]'):j;
-      const badge='<b class="traveller">'+ids[card]+'</b>';
+      const hearing=hearings.find(h=>!h.local&&h.judge===card);
+      const place=hearing?location(hearing.site):j;
+      const dest=judges[next.q.indexOf(card)];
+      const badge=`<b class="traveller">${j.querySelector('.face').outerHTML}${ids[card]}</b>`;
       if(hearing){
-        fly(j,place,badge,0,410);
-        animate(place,[{filter:'brightness(1.6)'},{filter:'none'}],260,340);
+        fly(j,place,badge,40,320);
+        fly(place,dest,badge+'<i class="paper taken"></i>',361,355);
+      }else{
+        // Rotate waiting portraits along the rim instead of cutting through the map.
+        const angle=-360*turn.draws/judges.length;
+        const radius=el('estate').clientWidth*.42;
+        const theta=360*(i-(turn.draws-1)/2)/judges.length;
+        animate(j,[0,.25,.5,.75,1].map(k=>{
+          const rad=(theta+angle*k)*Math.PI/180;
+          return {left:`calc(50% + ${radius*Math.sin(rad)}px)`,top:`calc(50% - ${radius*Math.cos(rad)}px)`};
+        }),545,155);
       }
-      fly(place,judges[turn.next.q.indexOf(card)],badge,hearing?410:130,520);
-      animate(j,[{opacity:.15},{opacity:.15}],930);
+      if(hearing){
+        animate(j,[{opacity:0},{opacity:0}],750);
+        at(710,()=>{
+          j.style.left=dest.dataset.left;
+          j.style.top=dest.dataset.top;
+          animate(j,[{opacity:1},{opacity:1}],360);
+        });
+      }
+    }
+    at(720,()=>{
+      el('paths').replaceChildren();
+      judges.forEach(j=>{
+        const index=next.q.indexOf(+j.dataset.judge);
+        j.classList.toggle('front',index===0);
+        j.classList.toggle('sits',index<turn.draws);
+      });
+    });
+    for(const {site,local} of hearings){
+      const city=location(site);
+      at(357,()=>{remaining[site]--;update(site)});
+      animate(city,[{filter:'brightness(1.8)'},{filter:'none'}],175,315);
+      if(local)fly(city,el('local'),'<i class="paper"></i>',345,300);
+    }
+    if(t%3===0&&!next.lost){
+      let credit=history.at(-1).credit,delay=675;
+      next.mode.slice(0,9).forEach((mode,i)=>{
+        if(!mode||next.load[i].length)return;
+        const stamp=document.createElement('i');
+        stamp.className='reviewStamp';
+        location(i).append(stamp);
+        animate(stamp,[{scale:2.5,opacity:0},{scale:.88,opacity:1},{scale:1,opacity:1}],119,delay,'both');
+        at(delay+70,()=>{
+          credit+=mode===1?2:1;
+          el('score').querySelector('b').textContent=credit+' / '+targets.lesson;
+        });
+        delay+=28;
+      });
     }
   },()=>{history.push(turn.next);reset()});
 };
