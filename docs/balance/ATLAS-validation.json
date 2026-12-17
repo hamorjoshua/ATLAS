@@ -1,0 +1,310 @@
+{
+  "game": "ATLAS",
+  "version": 2,
+  "size": 116640,
+  "targets": {
+    "lesson": 132,
+    "standard": 168,
+    "distinction": 185
+  },
+  "policy": {
+    "build": "DFEJHGIK",
+    "give": "ghi",
+    "date": 13
+  },
+  "checked": 24,
+  "verified": 24,
+  "wins": 2,
+  "illegal": 0,
+  "legalLosses": 22,
+  "rows": [
+    {
+      "seed": 28717,
+      "probe": {
+        "win": false,
+        "credit": 137,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 36
+      },
+      "independent": "D E G F H a I e i J:H - @G K - - +I - @K +A f @W1 +F - @B @C f +E +F g +G:F c d b +D - +C"
+    },
+    {
+      "seed": 32606,
+      "probe": {
+        "win": false,
+        "credit": 133,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 34
+      },
+      "independent": "D G E F I e H:B g:H c J:I - @H K @K - +E - @K +G b @I:G @A +B -:G +C a -:G d h +H +A:I c +D b:D +B +C"
+    },
+    {
+      "seed": 17945,
+      "probe": {
+        "win": false,
+        "credit": 140,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 38
+      },
+      "independent": "E H G D F e I:F b +B J a:D @C K -:D -:I +E @H - @H h:I +A - +H - - i - +I a:C b - +B:I +A b:F a:D +B"
+    },
+    {
+      "seed": 105594,
+      "probe": {
+        "win": false,
+        "credit": 125,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 30
+      },
+      "independent": "F D I E H b G a i J - @W1:G K - - +I - - +A i +I +B:K - @B - b +B:G f d +F a:F +A +D:G f e +F"
+    },
+    {
+      "seed": 14584,
+      "probe": {
+        "win": true,
+        "credit": 168,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 51
+      },
+      "independent": "D F I:I E H i K - - J G - @W1 g +G +I a +A:K @F a +A:B d +D - d +D g:B +G e:age g:B a @W1 +G:B @W2 +A +E:E"
+    },
+    {
+      "seed": 40165,
+      "probe": {
+        "win": false,
+        "credit": 139,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 37
+      },
+      "independent": "F E D I:E H d:F G b:A g J - - K @K - +B - @K -:J - +D +G:K a +A:I @C:J c +C:B h:K a +A:I c +H +C:B h i:D +H"
+    },
+    {
+      "seed": 84187,
+      "probe": {
+        "win": false,
+        "credit": 115,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 27
+      },
+      "independent": "E D F I:D G f:E H b:A h J - - K @K - +B - @K -:J - +F +H:K a +A:I @C:J c +C:B d f +D:I c - +F - +C i:E"
+    },
+    {
+      "seed": 50201,
+      "probe": {
+        "win": false,
+        "credit": 121,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 29
+      },
+      "independent": "F I E H @A D K:B a - G:G @I +A:E b J c @F +C +B b c +C:C @W1:F +B - - a - +A:B d f - +F +D:E f:K d +F:H"
+    },
+    {
+      "seed": 49321,
+      "probe": {
+        "win": false,
+        "credit": 142,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 39
+      },
+      "independent": "E F D H @A G K a:G -:B I f b - J - +B -:G - +A d @C +F @J +D f d +F:H @C @W2 @H +D d:E b:H +B:I g @W1:B"
+    },
+    {
+      "seed": 58020,
+      "probe": {
+        "win": false,
+        "credit": 111,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 25
+      },
+      "independent": "b D E:E F G -:E H I c J:D a -:I K - -:J +C -:H @E:K @J @I +B @G +A:J @G a c +A:J @W2:G +C c:E +C b a g +A:F +B:E"
+    },
+    {
+      "seed": 44073,
+      "probe": {
+        "win": false,
+        "credit": 141,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 38
+      },
+      "independent": "D F G:A I b H E h +H c K @F J - @A:A g +G @I +C @W1 @W2:A +B b +B:A d e:B +D:A +E i - d +I +D g:D h:I @W1"
+    },
+    {
+      "seed": 95602,
+      "probe": {
+        "win": false,
+        "credit": 139,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 37
+      },
+      "independent": "E D G H F e I:F d:H @G:I J:G b - K - - +B:F @A @W2 +D h +H +E:F - @I - e - g:F +E @W2 f +G h -:G +F +H"
+    },
+    {
+      "seed": 15379,
+      "probe": {
+        "win": false,
+        "credit": 129,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 32
+      },
+      "independent": "a E D F G:G - H I f:H J:I @G - K @W2:D @B c:I +C - +A a +A +F g +G e:I d +E +D b +B:D e d +E +D:C b -:G"
+    },
+    {
+      "seed": 107980,
+      "probe": {
+        "win": false,
+        "credit": 158,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 47
+      },
+      "independent": "F D E G I e:F H b h K:K - - -:I J:G - +B @A - +E g +G +H:K c +C @D c i -:K +I +C i:A h:E +I d - +D"
+    },
+    {
+      "seed": 114140,
+      "probe": {
+        "win": false,
+        "credit": 133,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 34
+      },
+      "independent": "D E F:F I G d H c @A J -:J - K - +C - -:J +D @I c:F +C b +B:D - e f:I +F - +E:A a:H e:J d @C +E:K b +B"
+    },
+    {
+      "seed": 18592,
+      "probe": {
+        "win": false,
+        "credit": 129,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 33
+      },
+      "independent": "F D E I H b G:A c:E d J - @W1 K @K -:F +B:H - @K +C f @G +F - - @A e:F +D +E:K i +I:I d f +D:B h g +H"
+    },
+    {
+      "seed": 4050,
+      "probe": {
+        "win": false,
+        "credit": 147,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 41
+      },
+      "independent": "b D E:D H F:H -:D I G c:I K @F @K - J -:I +C @A @W1:I @A i +B:C @G:K +I:B g - i +I @B +G d:C g +D @C:I @H +G c"
+    },
+    {
+      "seed": 96832,
+      "probe": {
+        "win": false,
+        "credit": 133,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 34
+      },
+      "independent": "D E F I:E H:I a G c d J - @F K @J - +A -:I @B +C i - +I @W2:I @W1 @W2 e +E +D a +A:B e d @B +D +E b:G"
+    },
+    {
+      "seed": 24464,
+      "probe": {
+        "win": false,
+        "credit": 127,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 31
+      },
+      "independent": "E F D G I d H:I g f +F c +C b J - - +B - K a +A:J @W1 +G - +D a - e:K - +E @K c @I:F +A:K d +C:F"
+    },
+    {
+      "seed": 77850,
+      "probe": {
+        "win": false,
+        "credit": 127,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 31
+      },
+      "independent": "K D - E F - G I - H J -:C a b +A +B b +B a c +A +C - @C - a +A f i:D +I a:G +F @W2:C f +A @W1:C"
+    },
+    {
+      "seed": 25067,
+      "probe": {
+        "win": false,
+        "credit": 158,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 46
+      },
+      "independent": "D F G:F E I e K -:G - H:I @F +E J e c +C @A +E d a +A @B +D:G @B - e:G - b - +E -:J +B d:H i c +D"
+    },
+    {
+      "seed": 76816,
+      "probe": {
+        "win": false,
+        "credit": 153,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 44
+      },
+      "independent": "D F G H E @W2:B K e -:D b I:F @K J @C @D @H @W2:F +E +B b @W2:D +B f:G +F a b +A +B c:H +C a:J c +A i @J +C"
+    },
+    {
+      "seed": 109666,
+      "probe": {
+        "win": true,
+        "credit": 168,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 51
+      },
+      "independent": "- D E F:E G I H J:C - @B K @I:F g i @B +I @C +G:K @F i -:H +I d +D @G c +C:B e d +E:F g:J i +D:H @W1 +G @H:F"
+    },
+    {
+      "seed": 89260,
+      "probe": {
+        "win": false,
+        "credit": 126,
+        "held": 9,
+        "central": 6,
+        "trust": 8,
+        "funds": 31
+      },
+      "independent": "- D E F G H K e - J - - I c +C a +A - i:A +I @G +E e:H +E c e:F +C @G c +E @W2 f +C +F b +B:G"
+    }
+  ]
+}

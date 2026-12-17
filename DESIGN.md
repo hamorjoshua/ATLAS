@@ -16,13 +16,21 @@ There are three ways to manage pressure. Add capacity and inherit its maintenanc
 
 ### Core scenario generation
 
-Seed zero preserves the reference campaign below. Permute each row’s three due dates independently. Assign the two pressure waves to two different rows. Keep dates, service types, opening sites and total scheduled work constant. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+Permute the three assize dates independently in each row. Assign the two pressure waves to different rows. Deal two X, two Y and two Z specialties to D–I in any of 90 arrangements. Each city supplies the same specialty it requires. The founders, both senior justices, office types and total scheduled work stay fixed.
+
+The generator has 116,640 candidate configurations under rules version 2. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+
+**Provisional objectives, in credit**
+
+Lesson 132 · Standard 168 · Distinction 185
+
+Standard is the default for balance tests. All other victory conditions apply at every level. Offer Distinction only when a replay on this board has earned it.
 
 ### Before building the interface
 
-Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/ATLAS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Compare the first integration, office date and first delegated specialist. Test changing the placement of scarce specialists separately from the opening queue. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+Compare delegation dates with an order that waits until it is affordable. Count structural routes separately from free priority changes. Use the [13-card trial](playtest.html) before freezing the phone layout.
 
 ## 2. Starting position
 
@@ -71,7 +79,7 @@ The player can also choose one **standing priority** at no cost. Keep it until c
 Apply the structural order and standing priority, then perform these steps in order. Use the current one-based period `t` throughout.
 
 1. **Generate work.** At each integrated site, including local sites, append one task if its due period equals `1 + ((t - 1) mod 3)`. Unacquired sites accumulate nothing. For coincident tasks, insert the regular task before additional work.
-2. **Apply pressure.** At periods 14, 20, 26 and 32, add one task at each integrated site in D–F. At periods 29 and 35 add one at each integrated site in G–I. All additional tasks use the site's ordinary type. The entire calendar is public from the beginning.
+2. **Apply pressure.** At periods 14, 20, 26 and 32, add one task at each integrated site in the first selected row (D–F on seed zero). At periods 29 and 35 do the same in the second selected row (G–I on seed zero). All additional tasks use the site's ordinary type. The entire calendar is public from the beginning.
 3. **Add office work.** J contributes an X card and owes one X task on odd periods. K contributes a Y card and owes one Y task on even periods. A newly opened office can owe work immediately. An office task competes on exactly the same terms as site work.
 4. **Resolve local service.** Each delegated site clears its own oldest task if any. It clears at most one. It neither supplies nor receives central service. On each successful local clearance increase autonomy by one, capped at 3. This is the future cost of reclaiming authority.
 5. **Process central cards.** Repeat `2 + open offices` times. Remove the front card, select among matching direct sites and offices with a backlog using the current priority, clear the oldest task at the chosen target and append the card to the tail. Re-evaluate after every card. An idle card still rotates. If the queue is shorter than the draw, continue around it.
@@ -93,13 +101,13 @@ Now rewind the draft to period 2 and compare expediting W2 instead of integratin
 
 ## 6. Campaign and finish
 
-The first 12 periods let the player choose which types to acquire. The middle 12 put extra work on the access row. The last 12 test whether the outer row can stay productive without breaking the center. No board reset occurs.
+The first 12 periods let the player choose which types to acquire. The middle 12 put extra work on the first pressure row. The last 12 add the second wave. No board reset occurs.
 
-To succeed after period 36, retain positive confidence, hold at least eight sites, govern at least five directly and accumulate at least **132 credit**. Show each shortfall separately. Rank successful runs by credit, then confidence, then remaining funds. Keep exact ties. A player who never expands can earn at most 72 credit.
+To succeed after period 36, retain positive confidence, hold at least eight sites, govern at least five directly and accumulate at least **168 credit on Standard**. Show each shortfall separately. Rank successful runs by credit, then confidence, then remaining funds. Keep exact ties. A player who never expands can earn at most 72 credit.
 
 The closing report should identify the most productive acquisition, the card responsible for the most idle draws and the longest delay. Use actual review credit by site and task history. Distinguish a task that missed a review from one that damaged confidence.
 
-### Reference replay
+### Lesson replay
 
 Use Pressure throughout. The following is a regression fixture for the proposed rules. Wait on every omitted period.
 
@@ -109,7 +117,11 @@ Use Pressure throughout. The following is a regression fixture for the proposed 
 | 7, 10, 13, 16 | Integrate G, integrate H, establish K, integrate I |
 | 17, 18, 19 | Delegate F, delegate I, delegate G |
 
-Expect 34 credit at period 12, 84 at 24 and 142 at 36. Finish with six direct sites, 40 funds and 8 confidence. With the same opening through period 16 and no delegation or further orders, confidence reaches zero in period 27. This pair isolates the value of letting go.
+Expect 34 credit at period 12, 84 at 24 and 142 at 36. Finish with six direct sites, 40 funds and 8 confidence. With the same opening through period 16 and no delegation or further orders, confidence reaches zero in period 27. This pair isolates the value of letting go. The 142-credit route wins the lesson and misses Standard by 26.
+
+### Standard replay
+
+The [seed-zero replay](docs/balance/ATLAS.json) earns 191 credit. Its first delegation sends B home in period 5. It brings H back in period 9 and later reclaims other cities. Compare the value of a temporary release with the lesson’s permanent withdrawals. The replay gives each period’s effective priority explicitly. A bare order uses Pressure, `:age` uses Age and a city suffix protects that city. The interface carries the chosen setting into the next draft.
 
 ## 7. Portrait interaction
 

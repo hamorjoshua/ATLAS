@@ -1,48 +1,62 @@
-# ATLAS · Scenario generation and balance
+# ATLAS · Scenario checks under rules 2
 
-[Current mechanics](DESIGN.md) · [Five-game findings](docs/Balance-Findings.md) · [Recorded results](docs/balance/)
+[Rules](DESIGN.md) · [What the results mean](docs/Balance-Findings.md) · [Recorded runs](docs/balance/)
 
-## What changes between runs
+## Provisional targets
 
-Permute each row’s three due dates independently. Assign the two pressure waves to two different rows. Keep dates, service types, opening sites and total scheduled work constant.
+Lesson 132 · Standard 168 · Distinction 185
 
-The proposed first catalog has 1,296 distinct input configurations. Seed 0 is the original reference board. Keep the selected configuration, rules version and seed in the save. Show the whole schedule from turn one. Every action and reply thereafter is deterministic.
+All additional victory tests still apply. The [trial set](scenarios.json) uses 12 of 116,640 possible generator inputs. Each has two [verified routes](docs/balance/ATLAS-routes.json) with different opening orders and different positions at turn 3. In this set 7 boards have a recorded Distinction route. An unverified medal can still be possible.
 
-## Before committing to interface work
+## Reproduce the checks
 
-The tested script wins 1,208 of 1,296 calendars. Rotating the queue by one to four cards left that same script winning 900, 998, 924 and 1,288 times. Test changing the location of scarce service types relative to expansion access next. Ask which city the player would delegate differently.
-
-Keep the current thresholds for this comparison. An automatically found win demonstrates feasibility. For a release candidate, inspect two or more substantially different early decisions, assess recovery after a poor order, and look for a fixed script that trivializes many seeds. A failed search requires more investigation. The developer records include solutions and should stay outside the playable build.
-
-## Run locally
-
-Use Node 20 or newer with npm. No dependency installation is needed.
+Use Node 20 or later with npm. No dependency installation is needed. Run from this repository’s root.
 
 ```sh
 npm test
-npm run balance -- --start=0 --count=5 --width=48 --json=sample.json
-npm run transfer
-npm run stress
+npm run balance
+npm run balance -- --start=0 --count=5 --width=48 --json=docs/balance/ATLAS.json
+npm run --silent stress > docs/balance/ATLAS-stress.json
+npm run --silent transfer > docs/balance/ATLAS-transfer.json
+npm run --silent recipe > docs/balance/ATLAS-recipe.json
+npm run --silent validation > docs/balance/ATLAS-validation.json
+npm run catalog
+npm run report
+npm test
 ```
 
-Run `npm run rotation` for the separate opening queue experiment.
+Run `npm run priority` to vary the current priority through the next review. Run `npm run recipe` before validation to refresh the affordability-aware comparison. The rotation command isolates changes to the opening roll at the lesson target with original specialties.
 
-The default balance run uses a bounded forward search. It keeps high-ranked states plus a sample of alternative first orders. It deduplicates positions at each depth and checks each surviving winning route by replay. It counts a single representative for identical last-step outcomes from a given prefix. It can miss wins. The same prefix can lead to several successes.
+## Search results
 
-| Seed | Wins found | Positions at turn 3 on winning routes | Final states | First orders |
-|---|---:|---:|---:|---:|
-| 0 | 1,734 | 11 | 1139 | 11 |
-| 1 | 1,643 | 9 | 981 | 9 |
-| 2 | 2,247 | 12 | 1951 | 12 |
-| 3 | 2,093 | 10 | 1611 | 10 |
-| 4 | 1,835 | 11 | 1733 | 11 |
+| Seed | Search | Wins | Structural lines | First orders | Checkpoint positions | Final positions |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | pooled | 1465 | 351 | 5 | 5 | 870 |
+| 1 | pooled | 1618 | 244 | 7 | 7 | 895 |
+| 2 | pooled | 1340 | 298 | 4 | 4 | 876 |
+| 3 | pooled | 2124 | 158 | 1 | 1 | 1386 |
+| 4 | pooled | 1367 | 256 | 1 | 1 | 875 |
 
-`npm run transfer` tests the reference scripts and selected examples across the entire catalog. `npm run stress` searches for a single reusable script. That script won 1,163/1,248 (93.2%) on layouts outside its first 48 training seeds. Failed and illegal scripts stay in the denominator. These statistics describe this generator and this search.
+The pooled beam keeps up to 48 states per pass and reserves some space for different starts. It merges equivalent positions and counts one final outcome per retained prefix and final position. It replays every reported victory. Structural lines ignore priority suffixes. If a pooled search misses every win, the report shows the first successful opening-specific retry alone. All these counts are lower bounds. A search miss leaves the board unresolved.
 
-## Replay notation
+## Can a plan travel?
 
-Uppercase A–K admits a site or office, lowercase delegates, + resumes, @ expedites and - waits. A missing suffix selects Pressure on that turn. Use :age or :A for Age or Protect A. The search chooses priority explicitly every period, so previously selected priorities never constrain later choices.
+Choose a script on seeds 0–47 from the reference and comparison pool and try up to four single-order improvements. The strict script on 480 other boards produced **0 wins**, 0 losses and 480 illegal continuations. The transfer command evaluates the whole comparison pool and all three targets. Looking for the best script after scoring that pool is exploratory.
 
-## Scope
+Each run uses the same deterministic shuffle of the remaining seeds, skipping the first block of 480 and evaluating the next 480. These are held out from script selection. Generator tuning used repeated comparisons. This is a development benchmark. Pass `-- --full` to stress or transfer to include every seed outside training. Large catalogs can be expensive.
 
-The model reproduces the rules required to test wins. It omits presentation, persistence and historical detail that cannot influence play. It validates player input through the replay path. Use `orders` before calling the lower-level `step` directly. Keep the provisional rule examples in developer tests.
+Independent searches verified wins on 24 of the first 24 evaluation boards. On those boards the policy that waits for funds produced 2 wins, 22 losses and 0 illegal continuations. The [independent lines](docs/balance/ATLAS-validation.json) let a reviewer replay an alternative when a script fails. The rest of the 480 have no blanket solvability guarantee.
+
+## First play
+
+Check the 13-card roll at phone width in [the offline trial](playtest.html). Regenerate it and the paper cards with `npm run cards`. Save responses after four predictions. Use `npm run results -- session1.json session2.json` with one export per session to summarize accuracy, errors at confidence 4–5, median seconds and card inspections. Keep personal responses outside this repository.
+
+## Reading the results
+
+Uppercase integrates a city or opens an office. Lowercase delegates. A plus resumes, @ expedites and a dash waits. The effective priority is explicit each period. A bare action uses Pressure, `:age` uses Age and `:A` protects A.
+
+These are machine trials. Keep the keys and winning routes away from participants. The archived five-game PDF predates these rules.
+
+## Maintaining the tools
+
+Each checkout runs offline. Tests check the shared modules against [their pinned hashes](tools/balance/kit-lock.json). The source for the common search and report code lives in MIDAS. ARGUS maintains the matched opening and rival probes. Local rules and findings remain game-specific.

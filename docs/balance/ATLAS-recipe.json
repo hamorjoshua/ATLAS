@@ -1,0 +1,51 @@
+{
+  "policies": 222,
+  "best": {
+    "policy": {
+      "build": "DFEJHGIK",
+      "give": "ghi",
+      "date": 13
+    },
+    "train": {
+      "wins": 3,
+      "total": 48,
+      "peak": 174
+    },
+    "heldOut": {
+      "wins": 23,
+      "total": 480,
+      "peak": 172
+    }
+  },
+  "oldScript": {
+    "sameSpecialistsOldGoal": {
+      "total": 480,
+      "wins": 438,
+      "illegal": 42,
+      "losses": 0
+    },
+    "mixedSpecialistsOldGoal": {
+      "total": 480,
+      "wins": 423,
+      "illegal": 52,
+      "losses": 5
+    },
+    "sameSpecialistsStandard": {
+      "total": 480,
+      "wins": 0,
+      "illegal": 42,
+      "losses": 438
+    },
+    "mixedSpecialistsStandard": {
+      "total": 480,
+      "wins": 0,
+      "illegal": 52,
+      "losses": 428
+    }
+  },
+  "date17": {
+    "wins": 1,
+    "total": 480,
+    "peak": 168
+  }
+}

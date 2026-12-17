@@ -1,5 +1,6 @@
 [
   {
+    "level": "lesson",
     "rotation": 0,
     "portable": 1208,
     "checks": [
@@ -334,6 +335,7 @@
     ]
   },
   {
+    "level": "lesson",
     "rotation": 1,
     "portable": 900,
     "checks": [
@@ -665,6 +667,7 @@
     ]
   },
   {
+    "level": "lesson",
     "rotation": 2,
     "portable": 998,
     "checks": [
@@ -1003,6 +1006,7 @@
     ]
   },
   {
+    "level": "lesson",
     "rotation": 3,
     "portable": 924,
     "checks": [
@@ -1337,6 +1341,7 @@
     ]
   },
   {
+    "level": "lesson",
     "rotation": 4,
     "portable": 1288,
     "checks": [

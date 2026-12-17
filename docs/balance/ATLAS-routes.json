@@ -1,0 +1,336 @@
+{
+  "game": "ATLAS",
+  "rules": 2,
+  "targets": {
+    "lesson": 132,
+    "standard": 168,
+    "distinction": 185
+  },
+  "skipped": [],
+  "proofs": [
+    {
+      "seed": 0,
+      "routes": [
+        {
+          "plan": "D E H:C G b I F h +H J:H f - K - @J +B - - @G b:D +B +F - @F - b:F +B a +A h:G d +H f h +D +H",
+          "score": {
+            "win": true,
+            "credit": 192,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 24
+          }
+        },
+        {
+          "plan": "c D E F G b:G I - - H K - a +B f J - - b @I:I +A +B b +B @H b +B:G +C:D b +B:G a +A - +F b +B:G",
+          "score": {
+            "win": true,
+            "credit": 177,
+            "held": 9,
+            "central": 9,
+            "trust": 7,
+            "funds": 11
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "routes": [
+        {
+          "plan": "E F D I:F H d:E G b:A g J @J - K a:K @J +A:K @W2 - +B f @W2 +F:K @I - +G i:F +I - b +D:G +B e h:B +E b:I +H",
+          "score": {
+            "win": true,
+            "credit": 182,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 10
+          }
+        },
+        {
+          "plan": "@C D:D E G F b I H - J a -:E K d - +A @J - +B a +A:B c @W2 +C +D a +A c a:B @H +A @I g:B +G @A +C",
+          "score": {
+            "win": true,
+            "credit": 173,
+            "held": 9,
+            "central": 9,
+            "trust": 8,
+            "funds": 11
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "routes": [
+        {
+          "plan": "D E F G H f I:B g @C J:H i - K @A @D +I - @D +G:H @K -:G +F f +F b:H - +B:G e d @C +D i +I:G b:K d +B",
+          "score": {
+            "win": true,
+            "credit": 187,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 20
+          }
+        },
+        {
+          "plan": "E H F D G a I b:C f J @H - K:H i - +I - @W1:G +A @I @C @K +B - +F a - +A c @I:A +C a c:G +A d +C:A",
+          "score": {
+            "win": true,
+            "credit": 176,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 11
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "routes": [
+        {
+          "plan": "D E H:A G:H F - I g i J:H d:J - K - - +G - @B @J - +I +D:K @J @J f d:B +F +D @A @G:A d f g +D:K +F -",
+          "score": {
+            "win": true,
+            "credit": 178,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 16
+          }
+        },
+        {
+          "plan": "- E H:A G:H F I @W1:C D @A J d h:A K b -:G +B - @I @A +H @W2 +D e +E f e +F +E g:H - +G d @E:G +D f a:D",
+          "score": {
+            "win": true,
+            "credit": 179,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 17
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "routes": [
+        {
+          "plan": "E D F I H b G:A c e J - @G K @F - +B:K -:I @W2 +C c @F +C @J @W1 @J f +E - a:C +F:B - +A:E d:B a +D @G",
+          "score": {
+            "win": true,
+            "credit": 183,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 17
+          }
+        },
+        {
+          "plan": "- D E F H I G a b J:D g:I @E K f:E - +B - - @J - @C +G @J @E - +A @K +F f +F d e:K f:B +E +D @B",
+          "score": {
+            "win": true,
+            "credit": 176,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 12
+          }
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "routes": [
+        {
+          "plan": "D G E:G F H f K -:D @B I J:A - +F a @W2 +A a:I +A:F - a - +A a:I +A:F - a - +A f:D e:G @W1:B +E:K b e +B +E:C",
+          "score": {
+            "win": true,
+            "credit": 195,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 26
+          }
+        },
+        {
+          "plan": "@A D E F G f J - - H I -:G K a -:C +A @W2:A +F b a +B @W1:B @J @W1:G +A b +B b +B @H b a c:G @F +B +A",
+          "score": {
+            "win": true,
+            "credit": 180,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 17
+          }
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "routes": [
+        {
+          "plan": "K E - D F - I H -:I J:K G - f d +F @K +D - f e +F +E - @E f e +F +E i:H d @W1 +I @H:I g i +D",
+          "score": {
+            "win": true,
+            "credit": 190,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 26
+          }
+        },
+        {
+          "plan": "D G H:C E F - I e f d i @C +I - - J - - K - - +D +F - g +G @H g b +B:C f:A +G +F:I @F +E e",
+          "score": {
+            "win": true,
+            "credit": 173,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 12
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "routes": [
+        {
+          "plan": "- D E F G H K I - J:I g:A @W2:B - +G b:D +B a +A e d +E +D @W2 @D - d:E - +D a @F:I +A d:age e:B c +E +C",
+          "score": {
+            "win": true,
+            "credit": 194,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 27
+          }
+        },
+        {
+          "plan": "E F D I G a H b @D J e -:I c:G d:H +B +C b - +B:J @C - K:K - - +A @W1 @J +D c +C:I c f +C +F:C a @B:I",
+          "score": {
+            "win": true,
+            "credit": 175,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 11
+          }
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "routes": [
+        {
+          "plan": "E H F:A D G @W2:A I c +C:E J:B i -:A b c:A h +H K - +I @G - +C - @K - e +E @W1:F +B a:D +A a b +A +B a",
+          "score": {
+            "win": true,
+            "credit": 180,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 15
+          }
+        },
+        {
+          "plan": "- D E H:B F a I G c J - -:D K:B b - f:G +F:H -:K +B - @W1 @K +A @D +C a @C +A c a:D @J b +B +A d @E",
+          "score": {
+            "win": true,
+            "credit": 175,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 15
+          }
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "routes": [
+        {
+          "plan": "b D F E G @E H I -:A J:C - i:A K e - c +C:J - +I -:D -:A +E @E @A @F e:D +B:A +E i @D d +I @I:E g +D +G",
+          "score": {
+            "win": true,
+            "credit": 179,
+            "held": 9,
+            "central": 9,
+            "trust": 8,
+            "funds": 14
+          }
+        },
+        {
+          "plan": "- D F:A G E H I b:F +B J d -:A K e:F -:A @W2 f:B +F c +C -:A +E +D - - b +B:E g i +G +I e d @G:K +D +E:A",
+          "score": {
+            "win": true,
+            "credit": 180,
+            "held": 9,
+            "central": 9,
+            "trust": 8,
+            "funds": 17
+          }
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "routes": [
+        {
+          "plan": "E F D I G b H c d J - @H K @J - +B:G - @W1 @G @W2 +C:F - - +D d e +E:F @H c +D @F d +C @W1 c +D",
+          "score": {
+            "win": true,
+            "credit": 187,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 18
+          }
+        },
+        {
+          "plan": "F E D I G d H:E a b J:E - @H K e:F - +E - -:I @J:J h +A +H c +C a:G c +A +C @W2 - +B e +D a b +A",
+          "score": {
+            "win": true,
+            "credit": 175,
+            "held": 9,
+            "central": 7,
+            "trust": 8,
+            "funds": 8
+          }
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "routes": [
+        {
+          "plan": "D G H F @A E K:B a - I:I @G +A:H b J c @D +C +B b c +C:C @W1:D +B - - a - +A:B e d - +D +E:H d:K - +D",
+          "score": {
+            "win": true,
+            "credit": 195,
+            "held": 9,
+            "central": 9,
+            "trust": 8,
+            "funds": 26
+          }
+        },
+        {
+          "plan": "@A D E F G c H I a J - -:F K b - +A @J - +C @E e @D +B -:H +E a - +A a +A b a @F +A +B c:F",
+          "score": {
+            "win": true,
+            "credit": 177,
+            "held": 9,
+            "central": 8,
+            "trust": 8,
+            "funds": 13
+          }
+        }
+      ]
+    }
+  ]
+}

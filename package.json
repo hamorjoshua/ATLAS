@@ -7,10 +7,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/balance/game.test.mjs",
+    "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
+    "report": "node tools/balance/report.mjs",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
-    "rotation": "node tools/balance/rotation.mjs"
+    "rotation": "node tools/balance/rotation.mjs",
+    "catalog": "node tools/balance/catalog.mjs",
+    "validation": "node tools/balance/validation.mjs",
+    "priority": "node tools/balance/priority.mjs",
+    "recipe": "node tools/balance/recipe.mjs",
+    "cards": "node tools/balance/cards.mjs",
+    "results": "node tools/balance/results.mjs"
   }
 }

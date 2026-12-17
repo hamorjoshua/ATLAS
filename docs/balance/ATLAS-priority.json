@@ -1,0 +1,122 @@
+{
+  "stats": {
+    "age": {
+      "decisions": 504,
+      "changes": 9,
+      "economy": 8,
+      "credit": 6
+    },
+    "protect": {
+      "decisions": 504,
+      "changes": 263,
+      "economy": 221,
+      "credit": 221
+    },
+    "either": {
+      "decisions": 504,
+      "changes": 263,
+      "economy": 221,
+      "credit": 221
+    }
+  },
+  "examples": {
+    "protect": {
+      "index": 0,
+      "t": 3,
+      "cmd": "H",
+      "base": {
+        "credit": 10,
+        "funds": 6,
+        "confidence": 8,
+        "lost": false,
+        "cleared": "ABDEH"
+      },
+      "choice": "H:C",
+      "after": {
+        "credit": 12,
+        "funds": 7,
+        "confidence": 8,
+        "lost": false,
+        "cleared": "ABCDEH"
+      }
+    },
+    "age": {
+      "index": 1,
+      "t": 32,
+      "cmd": "+A",
+      "base": {
+        "credit": 17,
+        "funds": 12,
+        "confidence": 8,
+        "lost": false,
+        "cleared": "ABCDEFGHI"
+      },
+      "choice": "+A:age",
+      "after": {
+        "credit": 15,
+        "funds": 11,
+        "confidence": 8,
+        "lost": false,
+        "cleared": "ABCDEFGH"
+      }
+    }
+  },
+  "plans": [
+    {
+      "seed": 0,
+      "orders": "D E H:C G b I F h +H J:H f - K - @J +B - - @G b:D +B +F - @F - b:F +B a +A h:G d f +D @B b +B"
+    },
+    {
+      "seed": 0,
+      "orders": "c D E F G b:G I - - H K - a +B f J - - b @I:I +A +B b +B @H b +B:G +C:D b +B:G a +A - +F b +B:G"
+    },
+    {
+      "seed": 0,
+      "orders": "- D E:C F G H I a c J - - K:H b - d +D - +B b +B:G @W2:D +A - +C b +B a +A g:C a +A c +C b +B"
+    },
+    {
+      "seed": 0,
+      "orders": "J D -:J E F - G:D - @W2 I H f:G K b +B a +A @G +F b +B a +A -:G a +A f a +A @H +F b +B:E a +A g"
+    },
+    {
+      "seed": 1,
+      "orders": "F:F I D:B E:F H d:E G b:A g +G a +A:G K a @G:G J - @G @H - +A +D:K - - +B d:E - c @W2 +D @G +C:E b:G c - +C"
+    },
+    {
+      "seed": 1,
+      "orders": "E F D I:F H d:E G b:A g J @J - K a:K @J +A:K @W2 - +B f - +F:K - @K:E +D a +A:B +G a b +A a +A +B a c:B"
+    },
+    {
+      "seed": 1,
+      "orders": "@A F:A D E G:A b I H - J a -:G K d - f:K @J +A +B - @G +D:K @I - +F:J a +A c:H b +C +B:C a b:G +A @F a"
+    },
+    {
+      "seed": 1,
+      "orders": "J:J D - E F - G H - I a +A:B K a:D b:F c d +A +C a:F - +A @W2 @W1:G +B a @K +A a:C @W2:B +A a @G +A c +C"
+    },
+    {
+      "seed": 2,
+      "orders": "D E H G:H - F K I - J c:J - +C a -:G +A c:J +C b a +B +A @F:J - @G f:C +F:G e d @I +D +E b:G e f +B"
+    },
+    {
+      "seed": 2,
+      "orders": "E H G D - F K:B I:C - J c:J @G +C a -:G +A c +C b:H a +B:G +A f:J +F b:H a +B @W1 +A @I:A b a @C:G +A +B a:D"
+    },
+    {
+      "seed": 2,
+      "orders": "a E D F G c I d - J - -:G K - - H @H - @K +D - @E e +A @G f:I +E @B d +C +D a @I +A c +C"
+    },
+    {
+      "seed": 2,
+      "orders": "F E H:A D:H G a I b c J:E - - K:E -:F - e f +E +F - - +A - - +C a +B +A c d +C a @I:G @H +A @E"
+    },
+    {
+      "seed": 3,
+      "orders": "D E H:A G:H - I K c:I -:G g:K F:I +G J:H e:F - +E +C:E @B b:H e +B +E:K @A:E - -:H f:E +F:G h:K i @D @A +H:E +I:G h g +H"
+    },
+    {
+      "seed": 4,
+      "orders": "E D F I H b G:A c e J - @G K @F - +B:K -:I @W2 - @F +C @G @J +E a +A:K e a +E +A d:A e +D a:K @K +A"
+    }
+  ]
+}
