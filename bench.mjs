@@ -16,7 +16,7 @@ const names=['Ashby','Bell Quay','Cairn','Ferry End','Eastgate','Fenwick','Greyh
 const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
 let history,site,command,priority,picking;
 const DOUBLE_TAP=450;
-let lastTap={judge:-1,time:0},down=null;
+let lastTap={judge:-1,time:0},down=null,judgeShown=-1;
 // Double-tap a judge to send them first; double-tap again to cancel.
 document.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 document.addEventListener('pointerup',e=>{
@@ -25,16 +25,20 @@ document.addEventListener('pointerup',e=>{
   const i=+node.dataset.judge, id=ids[i], now=performance.now();
   if(lastTap.judge!==i||now-lastTap.time>DOUBLE_TAP){lastTap={judge:i,time:now};return;}
   lastTap={judge:-1,time:0};
-  const legal=orders(s);
-  if(command!=='@'+id&&!legal.includes('@'+id))return;
-  command=command==='@'+id?'-':'@'+id;
-  site=i;priority='';picking=false;
   // The judge moves, so the click that follows would land on whoever took their place.
   const suppress=c=>{c.preventDefault();c.stopImmediatePropagation();};
   document.addEventListener('click',suppress,{capture:true,once:true});
   setTimeout(()=>document.removeEventListener('click',suppress,true),400);
-  render();
+  sendFirst(i);
 });
+// The second tap on a shown judge, quick or slow, sends them first or cancels it.
+function sendFirst(i){
+  const id=ids[i], legal=orders(history.at(-1));
+  judgeShown=site=i;priority='';picking=false;
+  if(command==='@'+id)command='-';
+  else if(legal.includes('@'+id))command='@'+id;
+  render();
+}
 const order=()=>command+(priority?':'+priority:'');
 
 let unlocked=false;
@@ -177,7 +181,10 @@ function folio(s,preview,wait,legal){
   const btn=(m,label)=>legal.includes(m)?`<button data-order="${m}" aria-pressed="${command===m}">${label}</button>`:'';
   const canLocal=legal.includes(id.toLowerCase());
   el('site').textContent=names[site]??'Circuit '+id;
-  el('status').textContent=picking==='local'?'Tap a city to delegate':picking?'Tap a direct site':command[0]==='@'?'First in the draw':
+  const sits=preview.roll.slice(0,preview.draws).includes(site);
+  el('status').textContent=picking==='local'?'Tap a city to delegate':picking?'Tap a direct site':command==='@'+id?'First · tap again to cancel':
+    judgeShown===site?(sits?'Sitting today':legal.includes('@'+id)?'Tap again to seat first · 1':'Needs 1 fund to seat first'):
+    command[0]==='@'?'First in the draw':
     command===id?'Joining · '+(site>=9?5:3)+' funds':mode===2?'Local · autonomy '+s.autonomy[site]:mode?`${s.load[site].length} open · ${skill(site)}`:
     site>10?'All cases':legal.includes(id)?'Available':'Unavailable';
   el('local').disabled=!legal.some(m=>/^[a-i]$/.test(m));
@@ -264,8 +271,10 @@ document.addEventListener('click',e=>{
       if(!legal.includes(command+':'+id))return;
       priority=id;
     }else{
-      // A tap on a judge only shows them. Double taps are read from pointer
-      // events below, because iOS can swallow the second click.
+      // The first tap on a judge only shows them; the next tap sends them first.
+      // Quick double taps are also read from pointer events, as iOS can swallow the second click.
+      if(key==='judge'&&judgeShown===i)return sendFirst(i);
+      judgeShown=key==='judge'?i:-1;
       site=i;
       if(key==='site'){
         command=legal.includes(id)?id:'-';
