@@ -42,7 +42,7 @@ export const hints=[
     '#cities .available',s=>s.turn>=4 && s.legal.some(m=>/^[A-I]$/.test(m))),
   tip('priority','Which case first','When two cities want the same judge, this switch decides. Pressure picks the biggest pile, Age the oldest case, Protect your chosen city.',
     '#priority',s=>s.turn>1 && competes(s)),
-  tip('first','Skip the line','Pay 1 fund to move a waiting judge to the front, so the right one sits today.',
+  tip('first','Skip the line','Tap a waiting judge, then First · 1, to move them to the front so the right one sits today.',
     s=>'[data-judge="'+specialist(s)+'"]',s=>s.turn>=4 && s.funds>=1 && specialist(s)!==undefined),
   tip('local','Local bench','For 1 fund a city judges its own cases and its judge leaves the ring. A local city earns 1 credit per review instead of 2.',
     '#local',s=>s.turn>=4 && s.held>=4 && s.legal.some(m=>/^[a-i]$/.test(m))),

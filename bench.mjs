@@ -61,6 +61,30 @@ function tile(i,s,preview,legal,wait){
 }
 
 let sittings=[],showing=0;
+// The roll is a line, not a circle: arrows run clockwise from the crown to the
+// last judge, with no arrow from the last judge back to the crown.
+function loop(frame){
+  const rail=el('estate').getBoundingClientRect(), judges=[...el('rail').querySelectorAll('[data-judge]')];
+  if(judges.length<2||!rail.width)return '';
+  const cx=rail.left-frame.left+rail.width/2, cy=rail.top-frame.top+rail.height/2;
+  const rx=.42*rail.width, ry=.42*rail.height;
+  const angle=node=>{
+    const box=node.getBoundingClientRect();
+    return Math.atan2((box.left-frame.left+box.width/2-cx)/rx,-(box.top-frame.top+box.height/2-cy)/ry);
+  };
+  const at=t=>(cx+rx*Math.sin(t)).toFixed(1)+' '+(cy-ry*Math.cos(t)).toFixed(1);
+  const pad=(judges[0].offsetWidth/2+5)/Math.min(rx,ry);
+  return judges.slice(0,-1).map((node,n)=>{
+    let a=angle(node), b=angle(judges[n+1]);
+    while(b<=a)b+=2*Math.PI;
+    a+=pad; b-=pad;
+    if(b-a<.04)return '';
+    const points=Array.from({length:13},(_,k)=>at(a+(b-a)*k/12));
+    const d='M'+points.join(' L');
+    return `<path d="${d}" fill="none" stroke="#ffedb6" stroke-width="5" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#3b2412" stroke-width="2.5" stroke-linecap="round" marker-end="url(#onward)"/>`;
+  }).join('');
+}
 function drawRoutes(index){
   showing=index;
   const turn=sittings[index],map=el('paths'),frame=map.getBoundingClientRect();
@@ -79,7 +103,9 @@ function drawRoutes(index){
     return `<path d="${d}" stroke="#ffedb6" stroke-width="5"/><path d="${d}" stroke="#772338" stroke-width="2.5" marker-end="url(#arrow)"/>`;
   }).join('');
   map.innerHTML=`<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
-    <path d="M0 0 5 2.5 0 5Z" fill="#772338" stroke="#ffedb6" stroke-width=".45"/></marker></defs>${path}`;
+    <path d="M0 0 5 2.5 0 5Z" fill="#772338" stroke="#ffedb6" stroke-width=".45"/></marker>
+    <marker id="onward" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto">
+    <path d="M0 0 5 2.5 0 5Z" fill="#3b2412"/></marker></defs>${loop(frame)}${path}`;
   el('bench').querySelectorAll('button').forEach((node,i)=>node.setAttribute('aria-pressed',i===index));
   document.querySelectorAll('[data-judge]').forEach(node=>node.classList.toggle('sits',
     turn.roll.slice(0,turn.draws).includes(+node.dataset.judge)));
@@ -219,9 +245,11 @@ document.addEventListener('click',e=>{
       priority=id;
     }else{
       site=i;
-      command=key==='judge'&&legal.includes('@'+id)?'@'+id:
-        key==='site'&&legal.includes(id)?id:'-';
-      priority='';
+      // Tapping a judge only shows them; First is its own button in the panel.
+      if(key==='site'){
+        command=legal.includes(id)?id:'-';
+        priority='';
+      }
     }
     picking=false;
   }
