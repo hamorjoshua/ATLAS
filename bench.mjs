@@ -75,14 +75,14 @@ function tile(i,s,preview,legal,wait){
   const ghost=wait?.review.load[i].length;
   const heard=preview?.hearings.find(h=>h.site===i);
   const caption=mode===2?(next.recall[i]>next.period+1?'Locked '+next.recall[i]:'Local'):
-    !mode?(legal.includes(id)?'+ '+(i<9?3:5):'Closed'):count?count+' open':heard?'← '+ids[heard.judge]:'Clear';
+    !mode?(legal.includes(id)?(i<9?'join for 3 funds':'open for 5 funds'):'Closed'):count?count+' open':heard?'← '+ids[heard.judge]:'Clear';
   return `<button data-site="${i}" ${preview?'':'disabled'}
     class="${mode===1?'held':mode?(next.recall[i]>next.period+1?'local locked':'local'):legal.includes(id)?'available':'closed'} ${count>=2?'risk':''}"
     aria-label="${id}, ${names[i]}, ${skill(i)}, ${caption}${ghost!==undefined&&wait.review.mode[i]?', '+ghost+' open if waiting at review':''}" aria-pressed="${i===site}">
-    <b class="skill ${skill(i)}"><span>${id}</span></b>
+    <b class="skill ${skill(i)}"><span>${id}</span>${i<9&&mode?papers(count):''}</b>
     ${i<9?`<span class="cityName">${names[i]}</span>`:'Office'}
-    ${mode?papers(count):''}${ghost!==undefined&&wait.review.mode[i]?papers(ghost,true):''}
-    ${mode===2||!mode&&legal.includes(id)?`<small>${caption}</small>`:''}
+    ${i>=9&&mode?papers(count):''}
+    ${mode===2?`<small>${caption}</small>`:''}
   </button>`;
 }
 

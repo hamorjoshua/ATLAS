@@ -285,3 +285,5 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 .papers.many { background:#b3261e; color:#fff }
 .papers:after,.papers i { content:none; display:none }
 .papers[data-none] { display:none }
+/* The case count sits to the right of the emblem, centred on it. */
+#cities .skill .papers { position:absolute; top:50%; right:auto; left:calc(100% + 6px); translate:0 -50% }
