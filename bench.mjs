@@ -16,7 +16,7 @@ const names=['Ashby','Bell Quay','Cairn','Ferry End','Eastgate','Fenwick','Greyh
 const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
 let history,site,command,priority,picking;
 const DOUBLE_TAP=450;
-let lastTap={judge:-1,time:0},down=null,judgeShown=-1;
+let lastTap={judge:-1,time:0},down=null,judgeShown=-1,cityShown=-1;
 // Double-tap a judge to send them first; double-tap again to cancel.
 document.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 document.addEventListener('pointerup',e=>{
@@ -58,6 +58,7 @@ function reset(){
   command='-';
   priority='';
   picking=false;
+  judgeShown=cityShown=-1;
   render();
 }
 
@@ -154,13 +155,18 @@ function rail(preview,wait){
     return `<span class="old" style="left:${50+32*Math.sin(theta)}%;top:${50-32*Math.cos(theta)}%" title="Wait · ${ids[j]}">
       <i class="face f${face}"></i>${ids[j]}</span>`;
   }).join('');
-  el('echo').hidden=order()==='-';
+  // Outlines of the old seats matter only when an order reorders the line.
+  el('echo').hidden=command[0]!=='@';
+  // Seats keep the spacing of the ring as it stands. A judge a Join would add goes in the gap
+  // after the last seat, so previewing an order never moves the judges already there.
+  const seats=unchanged.length, centre=(wait.draws-1)/2;
+  const seatAngle=n=>2*Math.PI*(n<seats?n-centre:seats-1-centre+(n-seats+1)/(roll.length-seats+1))/seats;
   el('rail').innerHTML=roll.map((j,n)=>{
-    const theta=2*Math.PI*(n-(draws-1)/2)/roll.length;
+    const theta=seatAngle(n);
     const face=j>10?j-8:'XYZ'.indexOf(board.types[j]);
     const heard=preview.hearings.find(h=>!h.local&&h.judge===j);
     const label=`Seat ${n+1}, ${ids[j]}, ${skill(j)}, ${n>=draws?'waiting':heard?'hears '+names[heard.site]:'idle'}`;
-    return `<button class="${n<draws?'sits':''} ${n===0?'front':''}" data-judge="${j}"
+    return `<button class="${n<draws?'sits':''} ${n===0?'front':''}" data-judge="${j}" data-theta="${(theta*180/Math.PI).toFixed(2)}"
       style="left:${50+42*Math.sin(theta)}%;top:${50-42*Math.cos(theta)}%"
       title="${label}" aria-label="${label}" aria-pressed="${command==='@'+ids[j]}">
       <i class="face f${face}"></i><b>${ids[j]} <small>${skill(j)}</small></b></button>`;
@@ -185,7 +191,8 @@ function folio(s,preview,wait,legal){
   el('status').textContent=picking==='local'?'Tap a city to delegate':picking?'Tap a direct site':command==='@'+id?'First · tap again to cancel':
     judgeShown===site?(sits?'Sitting today':legal.includes('@'+id)?'Tap again to seat first · 1':'Needs 1 fund to seat first'):
     command[0]==='@'?'First in the draw':
-    command===id?'Joining · '+(site>=9?5:3)+' funds':mode===2?'Local · autonomy '+s.autonomy[site]:mode?`${s.load[site].length} open · ${skill(site)}`:
+    command===id?(site>=9?'Opening · 5 funds':'Joining · 3 funds')+' · tap again to cancel':
+    cityShown===site&&legal.includes(id)?(site>=9?'Tap again to open · 5':'Tap again to join · 3'):mode===2?'Local · autonomy '+s.autonomy[site]:mode?`${s.load[site].length} open · ${skill(site)}`:
     site>10?'All cases':legal.includes(id)?'Available':'Unavailable';
   el('local').disabled=!legal.some(m=>/^[a-i]$/.test(m));
   el('local').textContent=canLocal?'Delegate '+id+' · 1':'Local bench';
@@ -274,12 +281,14 @@ document.addEventListener('click',e=>{
       // The first tap on a judge only shows them; the next tap sends them first.
       // Quick double taps are also read from pointer events, as iOS can swallow the second click.
       if(key==='judge'&&judgeShown===i)return sendFirst(i);
-      judgeShown=key==='judge'?i:-1;
-      site=i;
-      if(key==='site'){
-        command=legal.includes(id)?id:'-';
+      // Cities work the same way: the first tap shows one, the next joins it (or cancels the join).
+      if(key==='site'&&cityShown===i&&(command===id||legal.includes(id))){
+        command=command===id?'-':id;
         priority='';
       }
+      judgeShown=key==='judge'?i:-1;
+      cityShown=key==='site'?i:-1;
+      site=i;
     }
     picking=false;
   }
@@ -333,9 +342,12 @@ el('sign').onclick=()=>{
         fly(place,dest,badge+'<i class="paper taken"></i>',361,355);
       }else{
         // Rotate waiting portraits along the rim instead of cutting through the map.
-        const angle=-360*turn.draws/judges.length;
+        // From the seat it holds now to its seat in the next period's even ring.
         const radius=el('estate').clientWidth*.42;
-        const theta=360*(i-(turn.draws-1)/2)/judges.length;
+        const theta=+j.dataset.theta, seat=next.q.indexOf(card), slots=2+next.mode[9]+next.mode[10];
+        let end=360*(seat-(slots-1)/2)/next.q.length;
+        while(end>theta)end-=360;
+        const angle=end-theta;
         animate(j,[0,.25,.5,.75,1].map(k=>{
           const rad=(theta+angle*k)*Math.PI/180;
           return {left:`calc(50% + ${radius*Math.sin(rad)}px)`,top:`calc(50% - ${radius*Math.cos(rad)}px)`};

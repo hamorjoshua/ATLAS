@@ -29,7 +29,7 @@ const recall=s=>s.legal.find(m=>m.startsWith('+'));
 export const hints=[
   opening('goal','Your goal',`By period 36, hold eight cities, at least five not local, and earn ${targets.lesson} credit. If trust falls to zero, you lose.`,'#score'),
   opening('roll','The judges','Judges take turns around the ring. Each sitting, the judges at the front hear a case in one of your cities, then go to the back.','#estate'),
-  opening('seal','Your move','Tap a city or office to give an order there, or wait for free. Then seal the sitting.','#sign'),
+  opening('seal','Your move','Tap a city, office or judge to see it, and tap it again to give an order there. Or wait for free. Then seal the sitting.','#sign'),
   tip('trust','Too many cases','A city left with two or more open cases at the end of a sitting costs 1 trust. Clear this one soon.',
     s=>'[data-site="'+risk(s)+'"] .papers',s=>s.turn>1 && risk(s)>=0),
   tip('skills','Judge types','Land, toll and water judges only hear their own kind of case. The two judges marked Any hear anything.',
@@ -38,7 +38,7 @@ export const hints=[
     ()=>document.querySelector('#bench button:last-child')||'#stakes',s=>s.turn>=2),
   tip('ahead','Read ahead','The order of judges never changes by chance. Tap Next or Review to see who will sit.',
     '#bench',s=>s.turn>=3),
-  tip('city','Grow the county','Tap a faded city next to yours to take it for 3 funds. Its judge joins the back of the ring.',
+  tip('city','Grow the county','Tap a faded city next to yours, then tap it again, to take it for 3 funds. Its judge joins the back of the ring.',
     '#cities .available',s=>s.turn>=4 && s.legal.some(m=>/^[A-I]$/.test(m))),
   tip('priority','Which case first','When two cities want the same judge, this switch decides. Pressure picks the biggest pile, Age the oldest case, Protect your chosen city.',
     '#priority',s=>s.turn>1 && competes(s)),
