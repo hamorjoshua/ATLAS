@@ -270,14 +270,11 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 }
 /* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
 #skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
-/* Ownership. Your cities: a crimson ring and pennant on the emblem. A local bench: still yours,
+/* Ownership. Your cities: a crimson ring on the emblem. A local bench: still yours,
    with a gold ring. Cities you can take: a dashed ring and their price. Out of reach: plain and faded. */
 #cities .held .skill:before,#cities .local .skill:before { border-radius:50% }
 #cities .held .skill:before { box-shadow:0 0 0 3px #8b1a2e,0 0 0 5px #ffd98a,0 2px 6px 5px #0006 }
 #cities .local .skill:before { box-shadow:0 0 0 3px #d9a441,0 0 0 5px #8b1a2e,0 2px 6px 5px #0006 }
-#cities .held .skill:after,#cities .local .skill:after { content:''; position:absolute; top:-10px; right:-7px; width:13px; height:17px;
-  background:#8b1a2e; clip-path:polygon(0 0,100% 28%,0 56%); filter:drop-shadow(0 1px 1px #0008) }
-#cities .local .skill:after { background:#d9a441 }
 #cities .available { outline:none }
 #cities .available .skill { opacity:.8 }
 #cities .available .skill:before { border-radius:50%; outline:2px dashed #ffe9b0; outline-offset:3px }
