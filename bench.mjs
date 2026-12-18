@@ -190,7 +190,6 @@ function folio(s,preview,wait,legal){
   const sits=preview.roll.slice(0,preview.draws).includes(site);
   el('status').textContent=picking==='local'?'Tap a city to delegate':picking?'Tap a direct site':command==='@'+id?'First · tap again to cancel':
     judgeShown===site?(sits?'Sitting today':legal.includes('@'+id)?'Tap again to seat first · 1':'Needs 1 fund to seat first'):
-    command[0]==='@'?'First in the draw':
     command===id?(site>=9?'Opening · 5 funds':'Joining · 3 funds')+' · tap again to cancel':
     cityShown===site&&legal.includes(id)?(site>=9?'Tap again to open · 5':'Tap again to join · 3'):mode===2?'Local · autonomy '+s.autonomy[site]:mode?`${s.load[site].length} open · ${skill(site)}`:
     site>10?'All cases':legal.includes(id)?'Available':'Unavailable';
@@ -217,7 +216,10 @@ function folio(s,preview,wait,legal){
     return h.length?`<p><b>${name}</b> · ${h.join(' · ')}</p>`:'';
   }).join('');
   el('sign').disabled=picking;
-  const label=command==='-'?'Wait':el('options').querySelector('[aria-pressed=true]')?.textContent;
+  // Name the order itself, since the panel may be showing another place.
+  const target=ids.indexOf(command.replace(/^[@+]/,'').toUpperCase()), where=names[target]??ids[target];
+  const label=command==='-'?'Wait':command[0]==='@'?`First ${ids[target]} · 1`:command[0]==='+'?`Recall ${where} · ${2+s.autonomy[target]}`:
+    command===command.toLowerCase()?`Delegate ${where} · 1`:target>=9?`Open ${where} · 5`:`Join ${where} · 3`;
   el('sign').textContent=preview.next.lost?'Seal · lose trust':`Seal · ${label??command}`;
 }
 function render(){
