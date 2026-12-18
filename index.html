@@ -14,7 +14,6 @@
   <title>The Common Bench · ATLAS</title>
   <link rel="stylesheet" href="board.css">
   <link rel="stylesheet" href="tips.css">
-  <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="terms.css">
   <script type="module" src="bench.mjs"></script>
 </head>
@@ -41,12 +40,11 @@
       </div>
     </div>
     <div class="desk">
-      <section id="story" class="story" aria-live="polite" hidden></section>
       <section id="folio">
         <div class="line"><h2 id="site"></h2><span id="status"></span></div>
         <div class="choices"><div id="options"></div>
         <div id="priority" role="group" aria-label="Free hearing priority"></div></div>
-        <p id="forecast" class="outlook" aria-live="polite"></p>
+        <div id="forecast" aria-live="polite"></div>
         <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
         <details data-wide><summary>Clerk’s forecast</summary><div id="wait"></div><div id="files"></div><p id="surges"></p></details>
       </section>
