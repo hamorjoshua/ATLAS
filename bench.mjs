@@ -15,8 +15,26 @@ const ids=[...'ABCDEFGHIJK','W1','W2'];
 const names=['Ashby','Bell Quay','Cairn','Ferry End','Eastgate','Fenwick','Greyhithe','Hale','Ivel','Office J','Office K'];
 const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
 let history,site,command,priority,picking;
-const DOUBLE_TAP=350;
-let lastTap={judge:-1,time:0};
+const DOUBLE_TAP=450;
+let lastTap={judge:-1,time:0},down=null;
+// Double-tap a judge to send them first; double-tap again to cancel.
+document.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+document.addEventListener('pointerup',e=>{
+  const node=e.target.closest('#rail [data-judge]'), s=history?.at(-1);
+  if(!node||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>10||!s||s.lost||s.period>=horizon)return;
+  const i=+node.dataset.judge, id=ids[i], now=performance.now();
+  if(lastTap.judge!==i||now-lastTap.time>DOUBLE_TAP){lastTap={judge:i,time:now};return;}
+  lastTap={judge:-1,time:0};
+  const legal=orders(s);
+  if(command!=='@'+id&&!legal.includes('@'+id))return;
+  command=command==='@'+id?'-':'@'+id;
+  site=i;priority='';picking=false;
+  // The judge moves, so the click that follows would land on whoever took their place.
+  const suppress=c=>{c.preventDefault();c.stopImmediatePropagation();};
+  document.addEventListener('click',suppress,{capture:true,once:true});
+  setTimeout(()=>document.removeEventListener('click',suppress,true),400);
+  render();
+});
 const order=()=>command+(priority?':'+priority:'');
 
 let unlocked=false;
@@ -246,15 +264,10 @@ document.addEventListener('click',e=>{
       if(!legal.includes(command+':'+id))return;
       priority=id;
     }else{
-      // One tap on a judge only shows them. A second tap on the same judge
-      // within DOUBLE_TAP ms sends them first, or cancels that order.
-      const now=performance.now(), again=key==='judge'&&lastTap.judge===i&&now-lastTap.time<DOUBLE_TAP;
-      lastTap=key==='judge'&&!again?{judge:i,time:now}:{judge:-1,time:0};
+      // A tap on a judge only shows them. Double taps are read from pointer
+      // events below, because iOS can swallow the second click.
       site=i;
-      if(again){
-        command=command==='@'+id?'-':legal.includes('@'+id)?'@'+id:command;
-        priority='';
-      }else if(key==='site'){
+      if(key==='site'){
         command=legal.includes(id)?id:'-';
         priority='';
       }
