@@ -15,6 +15,8 @@ const ids=[...'ABCDEFGHIJK','W1','W2'];
 const names=['Ashby','Bell Quay','Cairn','Ferry End','Eastgate','Fenwick','Greyhithe','Hale','Ivel','Office J','Office K'];
 const skill=i=>({X:'Land',Y:'Toll',Z:'Water'})[board.types[i]]??'Any';
 let history,site,command,priority,picking;
+const DOUBLE_TAP=350;
+let lastTap={judge:-1,time:0};
 const order=()=>command+(priority?':'+priority:'');
 
 let unlocked=false;
@@ -244,9 +246,15 @@ document.addEventListener('click',e=>{
       if(!legal.includes(command+':'+id))return;
       priority=id;
     }else{
+      // One tap on a judge only shows them. A second tap on the same judge
+      // within DOUBLE_TAP ms sends them first, or cancels that order.
+      const now=performance.now(), again=key==='judge'&&lastTap.judge===i&&now-lastTap.time<DOUBLE_TAP;
+      lastTap=key==='judge'&&!again?{judge:i,time:now}:{judge:-1,time:0};
       site=i;
-      // Tapping a judge only shows them; First is its own button in the panel.
-      if(key==='site'){
+      if(again){
+        command=command==='@'+id?'-':legal.includes('@'+id)?'@'+id:command;
+        priority='';
+      }else if(key==='site'){
         command=legal.includes(id)?id:'-';
         priority='';
       }
