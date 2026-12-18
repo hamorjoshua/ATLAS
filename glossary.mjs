@@ -27,7 +27,7 @@ export const glossary=[
   {id:'recall',words:['Recall'],title:'Recall',
     text:'Bring a local city back under direct rule. It costs 2 funds plus 1 for each case it heard locally, up to 3.'},
   {id:'first',words:['First'],title:'First',
-    text:'For 1 fund, move a waiting judge to the front of the ring so they sit today. Tap a judge twice to choose it; tap again to cancel.'},
+    text:'For 1 fund, move a waiting judge to the front of the ring so they sit today. Double-tap a judge to choose it; double-tap again to cancel.'},
   {id:'pressure',words:['Pressure'],title:'Pressure',
     text:'A judge who can hear several cities takes the one with the most open cases first.'},
   {id:'age',words:['Age'],title:'Age',
