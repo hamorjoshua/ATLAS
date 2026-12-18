@@ -287,3 +287,8 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 .papers[data-none] { display:none }
 /* The case count sits to the right of the emblem, centred on it. */
 #cities .skill .papers { position:absolute; top:50%; right:auto; left:calc(100% + 6px); translate:0 -50% }
+/* Review payout */
+.payout { display:block; pointer-events:none; font:800 clamp(24px,7vw,32px) var(--display); color:#ffd75e; -webkit-text-stroke:5px #4a1d00; paint-order:stroke fill; text-shadow:0 3px 4px #1a0b03; white-space:nowrap }
+.coin { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; font:800 12px var(--display); font-style:normal; color:#5a3300;
+  background:radial-gradient(circle at 35% 30%,#fff6c2,#f3c13a 45%,#b8860b 100%); box-shadow:inset 0 0 0 2px #fff0a0,0 0 0 1.5px #7a5200,0 2px 4px #2a1206 }
+.coin.credit { background:radial-gradient(circle at 35% 30%,#fff,#ffe9b0 45%,#d9a441 100%); color:#6b1424 }

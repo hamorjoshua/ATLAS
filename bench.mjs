@@ -375,21 +375,33 @@ el('sign').onclick=()=>{
       if(local)fly(city,el('local'),'<i class="paper"></i>',345,300);
     }
     if(t%3===0&&!next.lost){
-      let credit=history.at(-1).credit,delay=675;
-      next.mode.slice(0,9).forEach((mode,i)=>{
-        if(!mode||next.load[i].length)return;
+      // Review payout: stamp each clear city, pop its gain, then fly coins up to the counters.
+      const [creditBox,fundsBox]=el('score').querySelectorAll('b');
+      const paid=next.mode.slice(0,9).map((mode,i)=>({mode,i})).filter(({mode,i})=>mode&&!next.load[i].length);
+      let credit=history.at(-1).credit,funds=next.funds-paid.filter(p=>p.mode===1).length;
+      fundsBox.textContent=funds;
+      const bump=box=>animate(box,[{scale:1},{scale:1.35,color:'#b8860b'},{scale:1}],260,0,'none');
+      // Bring the counters on screen once the judges have moved; flights start after the scroll.
+      at(740,()=>el('score').scrollIntoView({block:'start',behavior:'smooth'}));
+      paid.forEach(({mode,i},k)=>{
+        const city=location(i),delay=1150+k*380,gain=mode===1?2:1;
         const stamp=document.createElement('i');
         stamp.className='reviewStamp';
-        location(i).append(stamp);
-        animate(stamp,[{scale:2.5,opacity:0},{scale:.88,opacity:1},{scale:1,opacity:1}],119,delay,'both');
-        at(delay+70,()=>{
-          credit+=mode===1?2:1;
-          el('score').querySelector('b').textContent=credit+' / '+targets.lesson;
+        city.append(stamp);
+        animate(stamp,[{scale:2.5,opacity:0},{scale:.88,opacity:1},{scale:1,opacity:1}],220,delay,'both');
+        at(delay+120,()=>{
+          fly(city,city,'<b class="payout">+'+gain+'</b>',0,900);
+          animate(document.body.lastElementChild.firstChild,[{translate:'0 8px',scale:.6},{translate:'0 -26px',scale:1.2,offset:.3},{translate:'0 -40px',scale:1}],900);
         });
-        delay+=28;
+        at(delay+320,()=>fly(city,creditBox,'<i class="coin credit">+'+gain+'</i>',0,620));
+        at(delay+880,()=>{credit+=gain;creditBox.textContent=credit+' / '+targets.lesson;bump(creditBox)});
+        if(mode===1){
+          at(delay+420,()=>fly(city,fundsBox,'<i class="coin">+1</i>',0,620));
+          at(delay+980,()=>{funds++;fundsBox.textContent=funds;bump(fundsBox)});
+        }
       });
     }
-  },()=>{history.push(turn.next);reset()});
+  },()=>{history.push(turn.next);reset()},turn.next.period%3===0&&!turn.next.lost?1750+380*turn.next.mode.slice(0,9).filter((m,i)=>m&&!turn.next.load[i].length).length:1000);
 };
 el('undo').onclick=el('reopen').onclick=()=>{history.pop();reset();};
 el('settings').onclick=()=>el('setup').showModal();
