@@ -64,12 +64,11 @@ function reset(){
   render();
 }
 
+// Open cases show as a number in a squircle; a city with none shows nothing.
+// Two or more turn red, since that costs trust at the end of the sitting.
 function papers(count,ghost=false){
-  const n=Math.min(count,4);
-  const label=count+' open'+(ghost?' if waiting at review':'');
-  return `<i class="papers ${ghost?'faint':''}" title="${label}" role="img" aria-label="${label}">
-    ${Array.from({length:n},(_,i)=>`<i style="--layer:${i}"></i>`).join('')}
-    ${count>4?'4+':''}</i>`;
+  if(ghost)return '';
+  return `<i class="papers ${count>=2?'many':''}" ${count?'':'data-none'} role="img" aria-label="${count} open">${count||''}</i>`;
 }
 function tile(i,s,preview,legal,wait){
   const id=ids[i],next=preview?.next??s,mode=next.mode[i],count=next.load[i].length;
