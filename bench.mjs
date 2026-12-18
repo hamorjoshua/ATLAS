@@ -66,22 +66,27 @@ function reset(){
 
 // Open cases show as a number in a squircle; a city with none shows nothing.
 // Two or more turn red, since that costs trust at the end of the sitting.
-function papers(count,ghost=false){
+// Before sealing, a case being heard still counts here, outlined in the hearing
+// colour: it only leaves the pile once the order is sealed. Red follows what
+// will still be open after the sitting.
+function papers(count,ghost=false,heard=0){
   if(ghost)return '';
-  return `<i class="papers ${count>=2?'many':''}" ${count?'':'data-none'} role="img" aria-label="${count} open">${count||''}</i>`;
+  const open=count-heard;
+  return `<i class="papers ${open>=2?'many':''} ${heard?'hearing':''}" ${count?'':'data-none'} role="img" aria-label="${count} open${heard?', '+heard+' being heard':''}">${count||''}</i>`;
 }
 function tile(i,s,preview,legal,wait){
-  const id=ids[i],next=preview?.next??s,mode=next.mode[i],count=next.load[i].length;
+  const id=ids[i],next=preview?.next??s,mode=next.mode[i],open=next.load[i].length;
   const ghost=wait?.review.load[i].length;
   const heard=preview?.hearings.find(h=>h.site===i);
+  const hearing=preview?.hearings.filter(h=>h.site===i).length??0, count=open+hearing;
   const caption=mode===2?(next.recall[i]>next.period+1?'Locked '+next.recall[i]:'Local'):
-    !mode?(legal.includes(id)?(i<9?'join for 3 funds':'open for 5 funds'):'Closed'):count?count+' open':heard?'← '+ids[heard.judge]:'Clear';
+    !mode?(legal.includes(id)?(i<9?'join for 3 funds':'open for 5 funds'):'Closed'):count?count+' open'+(heard?', heard by '+(heard.local?'the local bench':ids[heard.judge]):''):'Clear';
   return `<button data-site="${i}" ${preview?'':'disabled'}
-    class="${mode===1?'held':mode?(next.recall[i]>next.period+1?'local locked':'local'):legal.includes(id)?'available':'closed'} ${count>=2?'risk':''}"
+    class="${mode===1?'held':mode?(next.recall[i]>next.period+1?'local locked':'local'):legal.includes(id)?'available':'closed'} ${open>=2?'risk':''}"
     aria-label="${id}, ${names[i]}, ${skill(i)}, ${caption}${ghost!==undefined&&wait.review.mode[i]?', '+ghost+' open if waiting at review':''}" aria-pressed="${i===site}">
-    <b class="skill ${skill(i)}"><span>${id}</span>${i<9&&mode?papers(count):''}</b>
+    <b class="skill ${skill(i)}"><span>${id}</span>${i<9&&mode?papers(count,false,hearing):''}</b>
     ${i<9?`<span class="cityName">${names[i]}</span>`:'Office'}
-    ${i>=9&&mode?papers(count):''}
+    ${i>=9&&mode?papers(count,false,hearing):''}
     ${mode===2?`<small>${caption}</small>`:''}
   </button>`;
 }
